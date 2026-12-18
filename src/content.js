@@ -1,19 +1,19 @@
 /** Nội dung chữ — chỉnh sửa tại đây, không cần đụng layout */
 
-const ADDRESS_GROOM = 'Thôn Minh Thành, xã Gia Tường, tỉnh Ninh Bình';
-const ADDRESS_BRIDE = 'Thôn 8, xã Quảng Hải, Quảng Xương, Thanh Hóa';
+const ADDRESS_GROOM = 'Xóm Mỹ Quan, xã Hùng Châu, tỉnh Nghệ An';
+const ADDRESS_BRIDE = 'Xóm Phúc Mỹ, xã Hải Châu, tỉnh Nghệ An';
 
 /** father / mother / address: để null nếu không muốn hiển thị */
 const GROOM_SIDE = {
   label: 'Nhà Trai',
-  father: 'Nguyễn Xuân Mai',
-  mother: 'Trần Thị Huế',
+  father: 'Nguyễn Đức Lý',
+  mother: 'Hoàng Thị Hương',
   address: ADDRESS_GROOM,
 };
 const BRIDE_SIDE = {
   label: 'Nhà Gái',
-  father: 'Viên Đình Nghinh',
-  mother: 'Nguyễn Thị Thức',
+  father: 'Phạm Bá Trực',
+  mother: 'Hoàng Thị An',
   address: ADDRESS_BRIDE,
 };
 
@@ -22,7 +22,7 @@ export const content = {
     /** Chữ nhấp nháy dưới phong bì đóng (màn đầu) */
     openHint: '- Nhấp vào thiệp để mở -',
     /** Tên hai bên trái/phải trái tim, dưới phong bì — hiển thị theo đúng thứ tự này */
-    names: ['Nguyễn Long', 'Viên Nhung'],
+    names: ['Sỹ Huỳnh', 'Phạm Sáng'],
     /** Chữ dọc bên trái phần gia đình */
     letter: ['Thư', 'Mời', 'Cưới'],
   },
@@ -38,49 +38,35 @@ export const content = {
     /** Hai cột gia đình, hiển thị trái → phải theo thứ tự này */
     sides: [GROOM_SIDE, BRIDE_SIDE],
     /** Tên cô dâu & chú rể (đỏ, dưới "Trân trọng báo tin"), cũng là dòng ký tên cuối thiệp */
-    fullNames: ['Nguyễn Long', 'Viên Nhung'],
+    fullNames: ['Sỹ Huỳnh', 'Phạm Sáng'],
   },
 
   invitation: {
     kicker: 'Trân Trọng Kính Mời',
     /** Tên khách mặc định — thay bằng link /hoa (→ Bạn Hoa), /co-lan (→ Cô Lan) hoặc ?khach=Tên%20Khách */
     defaultGuest: 'Quý khách',
-    /** Ngày chính dưới tên: "16.11" / "2026" */
-    dateParts: ['16', '11', '2026'],
+    /** Ngày chính dưới tên: "27.12" / "2026" */
+    dateParts: ['27', '12', '2026'],
   },
 
   events: {
     mapLabel: 'Xem chỉ đường',
     items: [
       {
-        id: 'tiec-nha-trai',
-        title: 'Tiệc Mừng Lễ Thành Hôn',
-        time: '16:00 - Chủ Nhật',
-        date: '15. 11. 2026',
-        lunar: '( Tức Ngày 07 Tháng 10 Năm Bính Ngọ )',
-        places: [
-          {
-            label: 'Tư Gia Nhà Trai',
-            address: ADDRESS_GROOM,
-            /** Tên cũ trước sáp nhập, dễ tìm trên Maps */
-            mapQuery: 'Minh Thành, Gia Tường, Nho Quan, Ninh Bình',
-          },
-        ],
-      },
-      {
         id: 'le-thanh-hon',
         title: 'Lễ Thành Hôn',
-        /** TODO: khách chưa gửi giờ lễ rước dâu — hỏi lại rồi thêm vào, vd '08:00 - Thứ Hai' */
-        time: 'Thứ Hai',
-        date: '16. 11. 2026',
-        lunar: '( Tức Ngày 08 Tháng 10 Năm Bính Ngọ )',
-        places: [
-          {
-            label: 'Tư Gia Nhà Trai',
-            address: ADDRESS_GROOM,
-            mapQuery: 'Minh Thành, Gia Tường, Nho Quan, Ninh Bình',
-          },
-        ],
+        time: '11:00 - Chủ Nhật',
+        date: '27. 12. 2026',
+        lunar: '( Tức Ngày 19 Tháng 11 Năm Bính Ngọ )',
+        places: [{ label: 'Tư Gia Nhà Trai', address: ADDRESS_GROOM }],
+      },
+      {
+        id: 'tiec-mung-cuoi',
+        title: 'Tiệc Mừng Lễ Thành Hôn',
+        time: '12:30 - Chủ Nhật',
+        date: '27. 12. 2026',
+        lunar: '( Tức Ngày 19 Tháng 11 Năm Bính Ngọ )',
+        places: [{ label: 'Tư Gia Nhà Trai', address: ADDRESS_GROOM }],
       },
     ],
   },
@@ -88,7 +74,7 @@ export const content = {
   calendar: {
     title: 'Save The Date',
     /** Ngày được đánh dấu trên lịch (một ngày hoặc mảng nhiều ngày cùng tháng) — để null thì ẩn lịch */
-    dateIso: ['2026-11-15', '2026-11-16'],
+    dateIso: '2026-12-27',
   },
 
   rsvp: {
@@ -99,8 +85,8 @@ export const content = {
      */
     endpoint: 'https://script.google.com/macros/s/AKfycbxGFb49383QZuzEF1D_sx_JSNSCecscN3j2aZShNuCGpbDiKK9bwoPawGo5Y_pKbacu/exec',
     /** Slug riêng của thiệp trong script dùng chung — không đổi sau khi đã có lời chúc */
-    coupleId: 'nguyen-long-vien-nhung-nha-trai',
-    coupleName: 'Nguyễn Long & Viên Nhung (nhà trai)',
+    coupleId: 'sy-huynh-pham-sang-nha-trai',
+    coupleName: 'Sỹ Huỳnh & Phạm Sáng (nhà trai)',
     /** false = tạm ẩn toàn bộ form gửi lời chúc & xác nhận */
     show: true,
     /** false = tạm ẩn ô xác nhận tham dự & số người, chỉ nhận lời chúc */
@@ -129,10 +115,16 @@ export const content = {
     saveQrLabel: 'Lưu ảnh QR',
     accounts: [
       {
-        holder: 'NGUYEN VAN LONG',
-        number: '19036693054015',
-        bank: 'Techcombank',
-        qr: '/images/qr-techcombank.png',
+        holder: 'NGUYEN SY HUYNH',
+        number: '102872462146',
+        bank: 'VietinBank',
+        qr: '/images/qr-vietinbank.png',
+      },
+      {
+        holder: 'PHAM THI SANG',
+        number: '06079367501',
+        bank: 'TPBank',
+        qr: '/images/qr-tpbank.png',
       },
     ],
   },

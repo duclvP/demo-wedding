@@ -23,11 +23,22 @@ Thiếu scope thì **hỏi người dùng số issue**, đừng đoán. Link boa
 $K/fetch-issue.sh 9 $S/t9      # issue.md (body + MỌI comment) + i10.bin, i11.bin… + p*.jpg xem thử
 ```
 
+- **Máy Linux** (không có zsh / sips nên `fetch-issue.sh` không chạy): `gh issue view <số> --repo duclvP/demo-wedding --json title,body,comments`; ảnh / file `.zip` đính kèm tải bằng `curl -sL -H "Authorization: token $(gh auth token)" -o $S/a.zip <link user-attachments>` rồi `unzip`; xử lý ảnh bằng Python PIL thay cho sips.
 - **Luôn đọc cả bình luận** — ảnh cưới, QR hay được bổ sung trong comment sau khi tạo ticket. Khi người dùng nói "ảnh đã đẩy lên rồi", chạy lại `fetch-issue.sh` (comment mới).
 - `.bin` có thể là PNG hoặc JPEG — Read không đọc được `.bin`, dùng `p*.jpg` hoặc `sips -s format png`.
 - md5 trùng = ảnh trùng, bỏ bớt.
 - Ticket hay có các mục: "thông tin thiệp" (ảnh chụp văn bản Word), "ảnh cưới và mã qr", "làm theo mẫu" (lovecard.click/thiepso01 = đúng giao diện repo này), "bỏ phần này" (ảnh chụp phần cần ẩn — xem §6).
-- Mẫu khác đã dựng sẵn — tạo nhánh mới **từ nhánh của mẫu đó** thay vì nhánh mới nhất: lovecard.click/**thiepso05** (phong bì đỏ mở ra, thẻ treo 囍, "Our memories") → nhánh `nhung_long_nha_trai` / `nhung_long_nha_gai` (khung 420px phóng theo màn hình, họa tiết trong `public/images/mau05/`, font trong `public/fonts/`; ảnh: `hero` trong phong bì, `couple` ảnh ngang, `dateStrip` 3 ảnh, `circle` ảnh tròn). Mẫu nawngs.com/thanglinh → nhánh `ly_tuananh_*`.
+- **Link mẫu trong ticket / comment quyết định giao diện — luôn mở ra xem** (chụp bằng Chrome headless, bấm qua màn mở đầu) trước khi chọn nhánh gốc:
+  | Mẫu | Giao diện | Nhánh gốc |
+  |---|---|---|
+  | lovecard.click/thiepso01 (hoặc không có link) | rèm đỏ 囍, viền vàng, tuyết/tim rơi — bản nhà trai / nhà gái riêng (§5) | nhánh thiệp lovecard mới nhất |
+  | ziuwedding.site/… (LadiPage "HIME WEDDING INVITATION") | phong bì đỏ dấu sáp + tên khách, nền giấy kem ngọc trai, chữ #9e3745 — **thiệp chung** hai họ: 4 sự kiện, form có "khách mời của ai", 2 nút Mừng cưới nhà trai / nhà gái, album trình chiếu | `ngoc_an` (issue #20) |
+  | lovecard.click/mau31 | xanh rêu #415e34 + nền giấy, bìa ảnh mờ dần vào nền xanh + 2 tên viết tay chéo + SAVE THE DATE + lịch tháng (tim vẽ tay quanh ngày), hoa ly trắng (SVG `Lily`), thẻ ảnh cô dâu / chú rể bo góc nghiêng, thẻ sự kiện xám-xanh, ảnh dán băng keo, ảnh tròn, banner "Album of Love" — cùng cấu trúc `content.js` với lovecard (thêm `couple.groom/bride`), `image.js` có `groom`, `bride`, `polaroid`, `circle` | `thuy_tuananh` (issue #21) |
+  | lovecard.click/thiepso13 (ticket có thể ghi "Mẫu 47") | phong bì xanh rêu dấu sáp đồng bấm mở (ảnh cưới trượt lên), lá màu nước, 囍 xanh; "Thư Mời Cưới" + 2 nhà xếp dọc + ô xanh xám #b2bca3 (nhẫn vàng, 囍 trắng), hoa sen mờ; báo tin + ảnh ngang viền xanh lá; 3 ảnh bo góc; tên khách + 1 sự kiện chữ xám #737373; lịch nền #808c70 + polaroid "My Love" (tim vân tay đỏ quanh ngày); "Địa điểm tổ chức" có **bản đồ nhúng**; form trong ô xanh (khách của ai → ghép vào cột tham dự) + nút GỬI MỪNG CƯỚI; album 2 cột so le; Thank You chữ phủ **nửa trên** ảnh. Dựng từ khung mẫu 05 (`EnvelopeCover`, `Cropped`, `box()`), ảnh trang trí `deco-*.png` lấy từ trang mẫu; `image.js` có `hero`, `wide`, `trio`, `polaroid`, `album`, `gift`, `thankYou`, `deco`; sự kiện có `hour/weekday/day/monthYear/place/address` | `huyenchi_huyhoang_nha_trai` (issue #14) |
+  | mẫu lovecard khác (mauNN) | thường cùng các mục với thiepso01 — lấy nhánh lovecard gần nhất, chỉ dựng lại giao diện (`WeddingPage`, họa tiết, `index.css`); logic nhạc / Reveal / tên khách / form / mừng cưới giữ nguyên | nhánh lovecard mới nhất |
+  | mẫu khác chưa có | dựng mới theo mẫu (vẽ hoa văn bằng CSS/SVG, không lấy ảnh của trang mẫu), báo người dùng | — |
+
+  Mẫu Hime: `content.js` khác cấu trúc lovecard (`envelope`, `hero.shortNames`, `events.items[].place/address`, `gift.accounts[].button`, `rsvp.guestOfOptions`), `image.js` có `hero`, `wide`, `happyBg`, `happyPair`, `album`, `gift`.
 
 ## 1. Thu thập thông tin từ ảnh
 
@@ -87,6 +98,18 @@ Chuỗi VietQR chứa `0006<BIN 6 số>01<2 số độ dài><STK>`. Ví dụ `�
   - `thankYou`: chữ "Thank You" + lời cảm ơn + ký tên phủ **nửa dưới** ảnh → chọn ảnh mặt nằm ở **1/3 trên** (cận cảnh), đừng chọn ảnh toàn thân / ngồi.
 - Không có ảnh cưới thì tạm dùng ảnh mẫu `demo-*.jpg` từ nhánh `demo_v2` (`git checkout demo_v2 -- public/images/ src/image.js`) và nói rõ trong báo cáo.
 
+### Đổi nhạc nền theo yêu cầu khách ("đổi nhạc", "bài X của Y")
+
+1. **Tìm trong repo trước** (tên file không nói lên bài: `strings -n 6 x.mp3 | grep -A1 TIT2`). Liệt kê nhạc mọi nhánh: `for b in $(git for-each-ref --format='%(refname:short)' refs/heads refs/remotes/origin); do git ls-tree -r --name-only $b public/music | sed "s|^|$b: |"; done`. Có rồi thì `git show <nhánh>:public/music/<file> > public/music/<tên-mới>.mp3`.
+2. **Chưa có → tải từ nhaccuatui.com bằng extension Claude in Chrome** (cần extension đã nối: `/chrome` hoặc `claude --chrome`; nạp công cụ `mcp__claude-in-chrome__*` bằng một lệnh ToolSearch, đọc skill `chrome-browser` trước):
+   - Mở `https://www.nhaccuatui.com/tim-kiem?q=<tên bài + ca sĩ>`, bấm đúng bài (kiểm tra ca sĩ — nhiều bản cover / remix trùng tên), vào trang bài có nút **Tải về** → menu 3 mức: Tiêu chuẩn ~3,5MB (128kbps) / Cao ~8,7MB (320kbps) / Lossless (VIP, bỏ).
+   - **Hỏi người dùng trước khi bấm tải** (AskUserQuestion: tên bài + ca sĩ, nguồn, dung lượng) — tải file là việc cần xác nhận. Mặc định đề xuất **Tiêu chuẩn**: nhạc nền thiệp cần nhẹ để khách mở bằng 4G vẫn tải nhanh.
+   - Trước khi bấm: `touch $S/dl-mark`; sau ~6 giây `find ~/Downloads -maxdepth 1 -newer $S/dl-mark` để lấy file (tên dạng `Váy Cưới.mp3`). Kiểm tra `file` ra MPEG audio + ID3.
+   - Không tải từ trang lạ / trang chuyển đổi YouTube; nhạc đã mất phí hoặc bị chặn → báo người dùng, đừng vòng qua.
+3. **Gắn vào thiệp** (chỉ nhánh của ticket đó): `git rm public/music/<bài-cũ>.mp3` (nhạc là file riêng của nhánh, không đụng nhánh khác) → `mkdir -p public/music` (git rm có thể xóa thư mục rỗng) → `cp` file mới thành tên không dấu, gạch ngang (`vay-cuoi.mp3`) → đổi `music.src` trong `src/content.js` → soát `curl -s -o /dev/null -w "%{http_code} %{size_download}\n" localhost:5173/music/<file>` ra 200 đúng dung lượng.
+4. `npm run build` → commit kèm `dist/` ("feat: thiệp … — nhạc nền <Bài> (<Ca sĩ>) theo yêu cầu khách (issue #N)") → deploy một lần cùng các chỉnh sửa khác của khách (§11). Sau deploy `curl https://<domain>/music/<file>` phải ra 200 đúng dung lượng.
+5. Báo cáo: bài + ca sĩ + chất lượng đã tải, nơi file gốc còn nằm (`~/Downloads/...`), và nhắc đây là bản thương mại — khách chịu trách nhiệm bản quyền khi dùng công khai.
+
 ## 4. Cập nhật nội dung (`src/content.js`, `index.html`)
 
 - Hằng số đầu file: `ADDRESS_*`, `GROOM_SIDE`, `BRIDE_SIDE` (father/mother/address, `null` = ẩn).
@@ -95,8 +118,28 @@ Chuỗi VietQR chứa `0006<BIN 6 số>01<2 số độ dài><STK>`. Ví dụ `�
 - `invitation.title`, `invitation.dateParts`, `hero.dateLine`, `calendar.dateIso`.
 - `events.items`: theo thứ tự thời gian; mỗi sự kiện có `places[]` (nút chỉ đường theo `mapQuery ?? address`; `mapQuery` = địa chỉ cũ trước sáp nhập / tên địa danh dễ tìm).
 - `gift.accounts`: holder (IN HOA không dấu như app ngân hàng), number (không dấu cách), bank, qr. `[]` = ẩn nút mừng cưới.
-- `rsvp.endpoint: ''` cho cặp mới (endpoint cũ là Google Sheet của cặp khác). `rsvp.show: false` đang là mặc định.
+- `rsvp.endpoint: ''` cho cặp mới (endpoint cũ là Google Sheet của cặp khác). Khi bật form: dùng URL script dùng chung (xem google-apps-script/README.md, hỏi người dùng URL `/exec` nếu chưa biết) + đặt `rsvp.coupleId` (slug duy nhất) và `rsvp.coupleName`; Sheet riêng tự tạo, không cần Apps Script mới. `rsvp.show: false` đang là mặc định.
 - `index.html`: `<title>`, description, og:*, twitter:* — tên theo thứ tự của bản đó + thứ, ngày chính.
+- **Ngày ở xem trước link / Save The Date có thể khác ngày Lễ Thành Hôn**: khách được mời dự tiệc (vd Lễ Mừng Cưới tư gia CN 01/11) chứ không phải lễ chính (T2 02/11). Mỗi chỗ ngày là một trường riêng — chỉ sửa đúng chỗ khách khoanh, báo lại các chỗ còn lại:
+  | Chỗ | Trường |
+  |---|---|
+  | Mô tả xem trước link | `index.html` description + og:description + twitter:description |
+  | Ảnh xem trước | dòng ngày trong `og.jpg` (chạy lại `og-image.sh`) |
+  | "Save The Date" đầu thiệp | `hero.dateLine` |
+  | Ngày đè trên 3 ảnh | `invitation.dateParts` (đi cùng `invitation.title`) |
+  | Đếm ngược / lịch | `countdown.target`, `calendar.dateIso` |
+- **Ảnh xem trước link (bắt buộc)** — thiếu `og:image` thì Messenger/Zalo chỉ hiện chữ, không có ảnh. Tạo `public/images/og.jpg` 1200×630 từ ảnh `hero` (cắt ngang + tên ♥ tên + ngày):
+  ```bash
+  $K/og-image.sh public/images/<hero>.jpg <vị-trí-dọc-%> "Ngọc Hưng ♥ Thu Uyên" "Thứ Hai, 02 . 11 . 2026" public/images/og.jpg
+  ```
+  `vị-trí-dọc-%` ≈ 4–15 khi mặt nằm ở phần trên ảnh dọc. Read ảnh ra kiểm tra mặt không bị cắt, chữ không đè mặt. Nhánh cũ chưa có script → `git show ngoc_an:.claude/skills/wedding-invite/scripts/og-image.sh > $S/og-image.sh` (đừng chạy đường dẫn không tồn tại trong chuỗi `;` — lệnh sau vẫn chạy và commit thiếu). **Không** thêm `og:url` (Facebook coi là link gốc → bấm thẻ của link `?khach=` có thể mở trang chủ, mất tên khách). Thêm vào `<head>` sau `og:locale` — URL **tuyệt đối** `https://<tên-project>.vercel.app` (§11; `deploy.sh` chặn nếu sai domain):
+  ```html
+  <meta property="og:image" content="https://<domain>/images/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://<domain>/images/og.jpg" />   <!-- sau twitter:description -->
+  ```
+  Messenger lưu bản xem trước cũ: sau deploy, dán link vào https://developers.facebook.com/tools/debug/ → "Scrape Again".
 - Sửa nhiều chuỗi một lần: file JSON `[[cũ, mới], …]` + script python assert mỗi chuỗi cũ xuất hiện đúng 1 lần, chạy `python3 -I`.
 
 ## 5. Nhánh
@@ -131,6 +174,13 @@ Chỉ có thiệp một bên (thường gặp) → một bản, ghi rõ là bả
 | Chỉ nhận lời chúc, bỏ xác nhận tham dự | `rsvp.askAttend: false` |
 | Ẩn nút "Gửi mừng cưới" | `gift.accounts: []` |
 | Ẩn bố/mẹ/địa chỉ một bên | giá trị `null` trong `*_SIDE` |
+| Đổi nhạc nền | quy trình ở §3 "Đổi nhạc nền theo yêu cầu khách" (tìm trong repo → tải nhaccuatui.com → `music.src`) |
+| Đổi phông chữ "nhẹ nhàng hơn" | `tailwind.config.js` `fontFamily` (`date` / `lora` / `oswald` đang là font dày) → Cormorant Garamond nét mảnh; nhớ đổi `<link>` Google Fonts trong `index.html`, thêm `font-variant-numeric: lining-nums` ở `body` (số kiểu cổ) và `lining-nums` cạnh `tabular-nums` (class này ghi đè). Chọn font viết tay có tiếng Việt: kiểm tra `curl -A "<UA Chrome đầy đủ>" "https://fonts.googleapis.com/css2?family=X" \| grep "/\* vietnamese \*/"`, render thử bằng Chrome headless trước khi áp dụng |
+| Đổi thứ tự tên (chú rể / cô dâu trước) | `hero.names`, `families.fullNames`, `families.sides` (cột trái), `<title>` / og trong `index.html`, chạy lại `og-image.sh`. **Chỉ đổi khi khách nói rõ** — mẫu của khách gửi có thể ghi thứ tự khác mà không phải yêu cầu |
+
+### Khách nhắn thay đổi qua Zalo
+
+Đọc nhóm Zalo của khách bằng extension Claude in Chrome (đã đăng nhập sẵn chat.zalo.me; mở tab mới, **chỉ đọc đúng nhóm "TOL - …" của ticket đang xử lý**, không mở cuộc trò chuyện khác): `navigate https://chat.zalo.me/` → chờ ~3 giây → bấm nhóm trong danh sách (hoặc tìm bằng ô tìm kiếm) → `get_page_text` đọc chữ, `screenshot` + `zoom` xem ảnh khách gửi (mẫu phông chữ, ảnh sửa). Tin nhắn có thể ghi thứ tự khác với yêu cầu thật — **chỉ làm đúng điều khách yêu cầu**, đừng suy ra thêm (vd khách gửi ảnh mẫu có tên chú rể đứng trước chưa chắc muốn đổi thứ tự tên → hỏi lại người dùng). Bật form xác nhận → dùng script dùng chung + `rsvp.coupleId`, không cần tạo Sheet/Apps Script riêng (xem google-apps-script/README.md); chia sẻ Sheet cho khách bằng hàm `shareWithClient` — người dùng tự chạy. Gửi link thiệp vào nhóm Zalo là gửi tin nhắn thay người dùng → luôn hỏi trước.
 
 Ảnh "bỏ phần này" thường chụp nhiều mục cùng lúc — ẩn mục ở giữa ảnh/rõ nhất, nói rõ đã giữ mục nào và hỏi lại.
 
@@ -145,6 +195,7 @@ Nếu lỡ cherry-pick bị xung đột `dist/`: xóa `dist/assets/index-*.js`, 
 - `/hoa` → "Bạn Hoa" (không có xưng hô → thêm "Bạn"); `/co-lan` → "Cô Lan"; `/gia-dinh-bac-hung` → "Gia Đình Bác Hung"; `/đức` → "Bạn Đức".
 - `?khach=Tên` giữ nguyên chữ người dùng gõ, ưu tiên hơn đường dẫn.
 - Từ xưng hô không dấu → có dấu: bảng `GUEST_TITLES` trong `src/main.jsx`. Tên riêng không tự thêm dấu được.
+- **Trang tạo link `/tao-link`** (`src/GuestLinks.jsx`, gắn ở dòng `createRoot(...)` cuối `main.jsx`: `isGuestLinksPage() ? <GuestLinksPage /> : <WeddingPage />`): dán tên khách mỗi dòng một người → link `?khach=` cho từng người, nút Xem / Sao chép / Chép tất cả (kèm tên), danh sách lưu localStorage. Đưa người dùng link `https://<project>.vercel.app/tao-link`. Có ở `ngoc_an` (mẫu Hime), `uyen_hung_nha_trai` (mẫu lovecard — chạy tốt, chỉ cần lấy file), và `thuhong_tronghoang_nha_gai`, `kimnhung_bang` (chỉ trên máy Mac, chưa push). Nhánh chưa có: `git checkout ngoc_an -- src/GuestLinks.jsx`, thêm `import GuestLinksPage, { isGuestLinksPage } from "./GuestLinks.jsx";` sau `import "./index.css";`, đổi `render(<WeddingPage />)` → `render(isGuestLinksPage() ? <GuestLinksPage /> : <WeddingPage />)`. Hỏi "phần tạo link có chưa" = kiểm tra `ls src/GuestLinks.jsx`; thiệp mới nên có sẵn.
 - `vercel.json` rewrite mọi đường dẫn về `index.html` (đã có trên các nhánh thiệp; Vite dev tự làm).
 
 ## 9. Kiểm tra trên trình duyệt (trước khi commit)
@@ -161,38 +212,40 @@ Rồi `npm run build` (phải thành công), grep `dist/index.html` thấy đún
 
 ## 10. Commit
 
-Commit message tiếng Việt, kiểu `feat: thiệp <Tên> & <Tên> — bản nhà trai (issue #9)`. **Không push** trừ khi được yêu cầu. Không commit `.gitignore` / `.env.local` do Vercel CLI sinh ra.
-
-Khi được yêu cầu push / cập nhật ticket: GitHub **không gắn vào ticket các commit nằm trong lần push tạo nhánh mới** (đã kiểm chứng ở #29, #30, #31). Tạo nhánh trên remote ở commit gốc trước, rồi mới push commit — commit ghi `(issue #N)` sẽ hiện trong lịch sử ticket:
-
-```bash
-git push origin <commit-gốc>:refs/heads/<nhánh>   # vd commit đầu nhánh thiệp mới nhất đã có trên origin
-git push -u origin <nhánh>
-```
-
-Kèm một bình luận tóm tắt vào ticket (`gh issue comment N --body-file …`): link Vercel từng bản, nhánh, QR đã dùng, thông tin còn thiếu cần hỏi khách. `gh` trên máy đăng nhập tài khoản `xduclv`, chỉ có quyền đọc board (`read:project`) — đổi cột trên board thì người dùng tự làm.
+Commit message tiếng Việt, kiểu `feat: thiệp <Tên> & <Tên> — bản nhà trai (issue #9)`. Commit thoải mái nhưng **chỉ push một lần, ngay trước khi deploy** (§11) — không push lẻ từng commit. Không commit `.gitignore` / `.env.local` do Vercel CLI sinh ra.
 
 ## 11. Deploy Vercel (khi người dùng yêu cầu)
 
-Team: `ducs-projects-2e3ef64b` (tài khoản `xduclv`; team cũ `leducuet-5765s-projects` báo "Not authorized"). Mỗi thiệp **một project, tên = tên hai bạn theo thứ tự của bản đó, không dấu, nối bằng gạch**: bản nhà trai `tuananh-tranly`, bản nhà gái `tranly-tuananh` → https://tuananh-tranly.vercel.app. `og:image` / `twitter:image` trong `index.html` phải trỏ đúng domain này. Deploy production thẳng từ code nhánh hiện tại trên máy (không cần push).
-
-**`.vercel/project.json` vẫn link project của thiệp trước** → luôn `link --project <tên>` trước `deploy`, nếu không sẽ deploy đè thiệp người khác.
+**Từ 24/10/2026 mọi thiệp deploy vào team `ducs-projects-2e3ef64b`** (https://vercel.com/ducs-projects-2e3ef64b, tài khoản Vercel **xduclv**). Team cũ `leducuet-5765s-projects` bỏ, không deploy nữa — thiệp cũ cần sửa thì chuyển sang team mới (link đổi, báo người dùng gửi link mới cho khách). Đăng nhập lưu riêng ở `~/.config/vercel-ducs` (không đụng đăng nhập mặc định của CLI; **không** để trong scratchpad — mất khi hết phiên):
 
 ```bash
-v(){ npx -y vercel@65.0.0 "$@"; }   # máy không cài vercel global; zsh không tách chữ trong $V nên dùng hàm
-v whoami                     # "Logged out" → chạy `v login` NỀN, đọc log lấy link
-                             # https://vercel.com/oauth/device?user_code=XXXX-XXXX, đưa người dùng bấm xác nhận
-git branch --show-current && git status --short          # đúng nhánh, đã commit
-v project ls --scope ducs-projects-2e3ef64b              # đã có project của thiệp này chưa
-v link --yes --project <ten-hai-ban> --scope ducs-projects-2e3ef64b   # tạo mới hoặc link project có sẵn
-v deploy --prod --yes --scope ducs-projects-2e3ef64b
-v inspect <url-deploy> --scope ducs-projects-2e3ef64b    # status Ready + Aliases → link chính
+V="npx -y vercel@65.0.0 --global-config ~/.config/vercel-ducs"
+$V whoami        # phải ra xduclv. Lỗi → chạy NỀN `$V login > ~/.config/vercel-ducs/login.log 2>&1`,
+                 # grep link https://vercel.com/oauth/device?user_code=XXXX-XXXX, đưa người dùng (đăng nhập xduclv)
 ```
 
-Kiểm tra link chính trả 200 cho `/`, một link tên khách (`/co-lan`) và một ảnh QR; `<title>` đúng tên. Cập nhật thiệp đã deploy = commit rồi chạy lại `deploy --prod` ở đúng nhánh.
+**Tên project** = tên theo **thứ tự của bản đó**, gạch ngang → domain `https://<tên>.vercel.app`: bản nhà gái / thiệp chung `<tencodau>-<tenchure>` (vd `hoaian-huuan`, `thuuyen-ngochung`), bản **nhà trai** `<tenchure>-<tencodau>` (vd `huuan-hoaian`, `xuanbinh-huyentrang`) — khách thấy tên trong link, nhà trai mà cô dâu đứng đầu là sai. (Tên nhánh git thì luôn `<tencodau>_<tenchure>_nha_trai/_nha_gai`.) Tên `.vercel.app` là toàn cầu: nếu đã có người dùng, Vercel gán tên có hậu tố ngẫu nhiên → og:image sai domain. `deploy.sh` tự kiểm tra (`DEPLOYMENT_NOT_FOUND` = còn trống).
 
-Lưu ý: `vercel link` tự nối project vào repo GitHub với production branch `main` (giống các project cũ) — push lên `main` có thể deploy đè; nhắc người dùng nếu họ định push.
+**Deploy = một lệnh** (ở gốc repo, đúng nhánh, đã commit hết):
+
+```bash
+$K/deploy.sh <tên-project> --check   # chỉ kiểm tra, không tốn lượt — chạy trước khi báo người dùng "sẵn sàng"
+$K/deploy.sh <tên-project>           # kiểm tra → push GitHub → link + ngắt GitHub → deploy --prod → curl kiểm tra
+```
+
+Script dừng **trước khi tốn lượt** nếu: chưa đăng nhập; còn file chưa commit (kể cả file mới chưa track — Vercel CLI upload cả thư mục); `dist/` không khớp mã nguồn (build lại thấy khác = quên build trước commit); og:image không trỏ đúng domain thật của project; thiếu `og.jpg`; `vercel.json` thiếu `deploymentEnabled: false`; hết hạn mức; push GitHub lỗi. Sau deploy in mã HTTP cho `/`, `/co-lan`, `/tao-link`, `/images/og.jpg` + `<title>`. Thiệp đã deploy cập nhật = sửa → commit → `deploy.sh` lại. Dừng ở bước nào thì sửa đúng lỗi đó rồi chạy lại, không deploy tay vòng qua script.
+
+### Hạn mức 100 deployment / 24h (Hobby, cho cả team)
+
+Cửa sổ **trượt 24h** (không reset nửa đêm): lượt thứ N có lại đúng 24h sau khi nó được tạo. `$K/quota.sh [số-lượt-cần]` in số đã dùng / còn lại và giờ có lại lượt. Lỗi `api-deployments-free-per-day` = hết; tạo project mới **cùng team không giúp gì** (chung hạn mức) — chỉ team khác mới có 100 lượt riêng.
+
+Ngày 24/10/2026 team cũ hết hạn mức vì ~21 project cùng nối GitHub repo này: mỗi push sinh ~21 preview deployment (5 push ≈ 100). Quy tắc tiết kiệm:
+- **Một yêu cầu của khách = một lần deploy.** Gom mọi chỉnh sửa (ngày, ảnh, chữ, og.jpg…) → soát trên dev server `localhost:5173` + `npm run build` → deploy một lần. Khách gửi liên tiếp nhiều sửa nhỏ → làm hết rồi mới deploy; đừng deploy "để xem thử" — xem bằng dev server (`vite preview` nếu cần bản build).
+- Không bao giờ nối GitHub: `deploy.sh` luôn `git disconnect` sau link; `vercel.json` giữ `"git": { "deploymentEnabled": false }` (nhánh mới tạo từ nhánh mới nhất nên tự có — nhánh cũ thiếu thì `git checkout ngoc_an -- vercel.json`).
+- Không dùng preview deployment, không `vercel deploy` không có `--prod`.
+- Sửa nhiều thiệp một lúc: `quota.sh <số thiệp>` trước, đủ lượt mới làm.
+- Xem trước link (Messenger/Zalo) bị cache: link cũ đã gửi không tự đổi; dán link vào https://developers.facebook.com/tools/debug/ → "Scrape Again" — việc này không tốn lượt deploy.
 
 ## 12. Báo cáo
 
-Tiếng Việt: bảng thông tin đã lấy; cách xếp ảnh; **các điểm tự quyết định / suy luận** (thứ tự tên, bản nhà trai/chung, họ suy ra, ảnh bỏ đi…); thông tin còn thiếu cần hỏi khách; commit hash từng nhánh; nhánh đang đứng; link Vercel nếu đã deploy.
+Tiếng Việt: bảng thông tin đã lấy; cách xếp ảnh; **các điểm tự quyết định / suy luận** (thứ tự tên, bản nhà trai/chung, họ suy ra, ảnh bỏ đi…); thông tin còn thiếu cần hỏi khách; commit hash từng nhánh; nhánh đang đứng; đã push chưa; link Vercel nếu đã deploy.

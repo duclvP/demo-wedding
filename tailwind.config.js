@@ -4,7 +4,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        /* Font thay thế (Google Fonts) cho font trả phí của mẫu lovecard mau-49 (ghi chú: font gốc) */
+        /* Font thay thế (Google Fonts) cho font trả phí của mẫu lovecard mau63 (ghi chú: font gốc) */
         sans: ['Lora', 'serif'],
         /** Lora (font gốc của mẫu) — chữ thường, sự kiện, gia đình */
         lora: ['Lora', 'serif'],
@@ -15,6 +15,8 @@ export default {
         pinyon: ['"Pinyon Script"', 'cursive'],
         /** Ed Drayton — tên tháng, "Quý khách", Thank You, Xác Nhận Tham Dự */
         guest: ['"Imperial Script"', 'cursive'],
+        /** Câu thơ đầu thiệp, đoạn chuyện tình yêu (font gốc của mẫu) */
+        dancing: ['"Dancing Script"', 'cursive'],
         quicksand: ['Quicksand', 'sans-serif'],
         montserrat: ['Montserrat', 'sans-serif'],
         taviraj: ['Taviraj', 'serif'],

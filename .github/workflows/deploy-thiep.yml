@@ -1,0 +1,117 @@
+name: Deploy thiệp lên Vercel
+
+# Chỉ chạy khi có người bấm. Bản CI của .claude/skills/wedding-invite/scripts/deploy.sh (tốn 1 lượt deploy).
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "Nhánh thiệp cần deploy"
+        required: true
+        default: hoa_manh_nha_gai
+        type: string
+      check_only:
+        description: "Chỉ kiểm tra, không deploy (không tốn lượt)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-thiep
+  cancel-in-progress: false
+
+env:
+  SCOPE: ducs-projects-2e3ef64b
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Kiểm tra trước khi tốn lượt
+        id: check
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          set -euo pipefail
+          die() { echo "::error::$*"; exit 1; }
+          api() { curl -sS -m 30 -H "Authorization: Bearer $VERCEL_TOKEN" "$@"; }
+
+          [ -n "$VERCEL_TOKEN" ] || die "Chưa có secret VERCEL_TOKEN (Settings → Secrets and variables → Actions)."
+          [ -f public/images/og.jpg ] || die "Thiếu public/images/og.jpg."
+          grep -q '"deploymentEnabled": false' vercel.json || die "vercel.json thiếu deploymentEnabled: false."
+
+          # Tên project lấy từ og:image trong index.html, nên link xem trước luôn đúng domain
+          P=$(sed -nE 's#.*property="og:image" content="https://([a-z0-9-]+)\.vercel\.app/images/og\.jpg".*#\1#p' index.html | head -1)
+          [ -n "$P" ] || die "index.html: og:image phải là https://<tên-project>.vercel.app/images/og.jpg"
+          grep -q "https://$P.vercel.app/images/og.jpg" dist/index.html || die "dist/ chưa build lại trước khi commit."
+
+          TEAM=$(api https://api.vercel.com/v2/teams | jq -r --arg s "$SCOPE" '.teams[]? | select(.slug==$s) | .id')
+          [ -n "$TEAM" ] || die "Token sai, hết hạn hoặc không thuộc team $SCOPE."
+
+          CODE=$(api -o /tmp/project.json -w '%{http_code}' "https://api.vercel.com/v9/projects/$P?teamId=$TEAM")
+          case "$CODE" in
+            200)
+              api "https://api.vercel.com/v9/projects/$P/domains?teamId=$TEAM" \
+                | jq -e --arg d "$P.vercel.app" 'any(.domains[]?; .name==$d)' >/dev/null \
+                || die "Project $P có sẵn nhưng không giữ domain $P.vercel.app."
+              echo "Project có sẵn: $P" ;;
+            404)
+              BODY=$(curl -sS -m 30 "https://$P.vercel.app/")
+              grep -q DEPLOYMENT_NOT_FOUND <<<"$BODY" || die "$P.vercel.app đã có người dùng. Đổi tên trong index.html rồi build lại."
+              echo "Project mới: $P" ;;
+            *) die "Vercel trả mã $CODE khi tra project $P." ;;
+          esac
+
+          # Hạn mức 100 lượt trong 24 giờ của cả team
+          SINCE=$(( ($(date +%s) - 86400) * 1000 ))
+          USED=$(api "https://api.vercel.com/v6/deployments?teamId=$TEAM&since=$SINCE&limit=100" | jq -er '.deployments | length') \
+            || die "Không đọc được số lượt deploy đã dùng."
+          [ "$USED" -lt 100 ] || die "Đã dùng hết 100 lượt deploy trong 24 giờ."
+          echo "Đã dùng $USED/100 lượt trong 24 giờ"
+
+          echo "project=$P" >> "$GITHUB_OUTPUT"
+          echo "✓ Kiểm tra xong: \`$P\`" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Deploy
+        if: ${{ !inputs.check_only }}
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          P: ${{ steps.check.outputs.project }}
+        run: |
+          set -euo pipefail
+          v() { npx -y vercel@65.0.0 "$@" --token "$VERCEL_TOKEN" --scope "$SCOPE"; }
+          rm -rf .vercel
+          v link --yes --project "$P"
+          v git disconnect --yes || true
+          v deploy --prod --yes
+
+      - name: Kiểm tra bản thật
+        if: ${{ !inputs.check_only }}
+        env:
+          P: ${{ steps.check.outputs.project }}
+        run: |
+          set -euo pipefail
+          URL="https://$P.vercel.app"
+          WANT=$(grep -o '<title>[^<]*' index.html)
+          for _ in 1 2 3 4 5 6; do
+            BODY=$(curl -sS -m 30 "$URL/" || true)
+            if grep -qF "$WANT" <<<"$BODY"; then
+              echo "✓ Thiệp đã lên: $URL" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Đã deploy nhưng $URL chưa hiện đúng thiệp."
+          exit 1

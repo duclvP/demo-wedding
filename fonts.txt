@@ -1,0 +1,6 @@
+UxHVWRUqZHNtYzMSkRGMUsRIURrdFlLndvZmYy ← url("https://w.ladicdn.com/644bd195fdccd700206206ea/slgumqsnjdsmc35jdf1k5gr4sdktyw-20261009085521-vrhhx.woff2") format("woff2")
+dXZuaVjaHVZWzLTIwMjYwNjAxMTEwMjUwLXlpdWLnRZg ← url("https://w.ladicdn.com/644bd195fdccd700206206ea/uvnkechuyen3-20260601110250-yiumy-20260821073835-qa0mg.ttf") format("truetype")
+MSAoMSkudHRm ← url("https://w.ladicdn.com/644bd195fdccd700206206ea/1-1-20260802185406-s1rcy.ttf") format("truetype")
+ZmZmZmFhLnRZg ← url("https://w.ladicdn.com/644bd195fdccd700206206ea/ffffaa-20261008024518-7fru4.ttf") format("truetype")
+dXZuaVjaHVZWyLTIwMjYwNjAxMTEwMjUwLXJYWswLnRZg ← url("https://w.ladicdn.com/644bd195fdccd700206206ea/uvnkechuyen2-20260601110250-ryak0-20261008034121-29vhb.ttf") format("truetype")
+EdDraytonCustom ← url("https://w.ladicdn.com/649340684a3700001217851c/dfvn-ed-drayton-20251220110920--qeyy.otf") format("opentype")

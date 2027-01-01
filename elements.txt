@@ -1,0 +1,125 @@
+# https://www.lovecard.click/mau63 — khung rộng 420px. Tọa độ x,y w×h (y từ đỉnh trang). crop: ảnh nền rộng w% hộp, lệch l% (ngang) t% (dọc).
+IMAGE1 | 5,0 420×576 | bg 01-imgi_12_11_szbamhhq8u_d0pdvj-20261213065101-wcuk_.png crop 100% 0% 0%
+GROUP35 | 425,0 140×277 | ❆ / ❅ / ❅ / ❅ / ❆ / ❅ / ❆ / ❅ / ❤ / ❤ / ❤ / ❤ / Tim rơi / Di | bGyYSyZWdbGFyLTIwMjUwNzAzMDgyM 13px/20.8px 400 rgb(160, 11, 11)  center
+GROUP37 | 426,0 139×88 | Dich tiếng | bGyYSyZWdbGFyLTIwMjUwNzAzMDgyM 13px/20.8px 400 rgb(160, 11, 11)  center
+HTML_CODE7 | 426,0 139×87
+HEADLINE38 | 440,67 117×21 | Dich tiếng | bGyYSyZWdbGFyLTIwMjUwNzAzMDgyM 13px/20.8px 400 rgb(160, 11, 11)  center
+GROUP36 | 425,93 140×88 | ❆ / ❅ / ❅ / ❅ / ❆ / ❅ / ❆ / ❅ / ❤ / ❤ / ❤ / ❤ / Tim rơi | bGyYSyZWdbGFyLTIwMjUwNzAzMDgyM 13px/20.8px 400 rgb(160, 11, 11)  center
+HTML_CODE6 | 425,93 140×88 | ❆ / ❅ / ❅ / ❅ / ❆ / ❅ / ❆ / ❅ / ❤ / ❤ / ❤ / ❤
+HEADLINE37 | 437,160 117×21 | Tim rơi | bGyYSyZWdbGFyLTIwMjUwNzAzMDgyM 13px/20.8px 400 rgb(160, 11, 11)  center
+GROUP38 | 425,188 140×89 | Tự cuộn | bGyYSyZWdbGFyLTIwMjUwNzAzMDgyM 13px/20.8px 400 rgb(160, 11, 11)  center
+HTML_CODE8 | 425,188 140×88
+HEADLINE39 | 425,256 140×21 | Tự cuộn | bGyYSyZWdbGFyLTIwMjUwNzAzMDgyM 13px/20.8px 400 rgb(160, 11, 11)  center
+BOX1 | 5,376 420×148 | bg rgba(120, 4, 6, 0.2)
+HEADLINE3 | 5,376 420×72 | WEDDING / | Lora 45px/72px 400 rgba(255, 255, 255, 0.7) uppercase center | fadeInDown 3s
+GROUP39 | 5,440 420×76 | MINH ĐỨC & THẢO ANH / 26. 12. 2026 / | Trirong 28px/44.8px 400 rgb(255, 255, 255) uppercase center | fadeInUp 3s
+HEADLINE4 | 5,440 420×45 | MINH ĐỨC & THẢO ANH / | Trirong 28px/44.8px 400 rgb(255, 255, 255) uppercase center
+HEADLINE5 | 5,487 420×29 | 26. 12. 2026 / | Trirong 18px/28.8px 400 rgb(255, 255, 255) uppercase center
+PARAGRAPH1 | 5,611 420×64 | Hôn nhân là chuyện cả đời, / Yêu người vừa ý, cưới người mìn | Dancing Script 20px/32px 400 rgb(120, 4, 5)  center | fadeInDown 3s
+LINE1 | 206,690 18×46
+GROUP1 | 13,753 404×196
+IMAGE2 | 13,753 131×196 | bg 02-imgi_13_12_1ljnxl4oc4_qbvn69-20261213065101-a84xy.png crop 100% 0% 0% | border 3px rgb(220, 196, 195) r0px
+IMAGE3 | 149,753 131×196 | bg 03-imgi_14_10_vfyhgheahp_j2q8mw-20261213065102-ca4di.png crop 100% 0% 0% | border 3px rgb(220, 196, 195) r0px
+IMAGE4 | 286,753 131×196 | bg 04-imgi_6_09_a5hsgjgx9x_njhse6-20261213065055-rf9uf.jpg crop 100% 0% 0% | border 3px rgb(220, 196, 195) r0px
+HEADLINE7 | 150,869 129×77 | 12 / | UxHVWRUqZHNtYzMSkRGMUsRIURrdFl 48px/76.8px 400 rgb(255, 255, 255) uppercase center
+HEADLINE9 | 288,869 128×77 | 2026 / | UxHVWRUqZHNtYzMSkRGMUsRIURrdFl 48px/76.8px 400 rgb(255, 255, 255) uppercase center
+HEADLINE6 | 13,872 131×77 | 26 / | UxHVWRUqZHNtYzMSkRGMUsRIURrdFl 48px/76.8px 400 rgb(255, 255, 255) uppercase center
+HTML_CODE1 | 5,988 420×237 | T2 / T3 / T4 / T5 / T6 / T7 / CN / 1 / 2 / 3 / 4 / 5 / 6 / 7
+GROUP40 | 5,1252 421×814 | & / TRÂN TRỌNG KÍNH MỜI / THAM DỰ BỮA TIỆC THÂN MẬT CÙNG / G | dXZuaVjaHVZWzLTIwMjYwNjAxMTEwM 91px/145.6px 400 rgba(127, 6, 6, 0.1) uppercase center
+IMAGE5 | 168,1252 92×276 | bg 05-imgi_15_07164ee0-29d3-4a46-aa4f-21b8e2e06c07-20261.png crop 100.6% 0% 0% | transform matrix(0, 1, -1, 0, 0, 0)
+HEADLINE24 | 5,1493 418×27 | TRÂN TRỌNG KÍNH MỜI / | Noto Serif 17px/27.2px 400 rgb(127, 6, 6) uppercase center
+GROUP23 | 5,1517 418×43 | Quý khách
+HEADLINE732 | 5,1525 418×49 | Quý khách
+HEADLINE25 | 5,1575 418×51 | THAM DỰ BỮA TIỆC THÂN MẬT CÙNG / GIA ĐÌNH CHÚNG TÔI / | Noto Serif 16px/25.6px 400 rgb(127, 6, 6) uppercase center
+HEADLINE28 | 7,1628 418×146 | & / | dXZuaVjaHVZWzLTIwMjYwNjAxMTEwM 91px/145.6px 400 rgba(127, 6, 6, 0.1) uppercase center
+HEADLINE26 | 6,1653 418×64 | BÁ KIÊN / | Trirong 40px/64px 400 rgb(127, 6, 6) uppercase center
+HEADLINE27 | 6,1707 418×64 | QUỲNH ANH / | Trirong 40px/64px 400 rgb(127, 6, 6) uppercase center
+GROUP16 | 5,1806 205×65 | ÔNG CAO VĂN TRUNG / BÀ NGUYỄN KIM HƯỜNG / NHÀ TRAI / | bGyYSyZWdbGFyLTIwMjUwNzAzMDgyM 12px/19.2px 400 rgb(127, 6, 6) uppercase center | fadeInLeft 4s
+HEADLINE29 | 5,1806 205×24 | NHÀ TRAI / | bGyYSyZWdbGFyLTIwMjUwNzAzMDgyM 15px/24px 700 rgb(127, 6, 6) uppercase center
+GROUP17 | 223,1806 203×65 | ÔNG CAO VĂN TRUNG / BÀ NGUYỄN KIM HƯỜNG / NHÀ GÁI / | Trirong 12px/19.2px 400 rgb(127, 6, 6) uppercase center | fadeInRight 4s
+HEADLINE30 | 223,1806 203×24 | NHÀ GÁI / | bGyYSyZWdbGFyLTIwMjUwNzAzMDgyM 15px/24px 700 rgb(127, 6, 6) uppercase center
+PARAGRAPH33 | 5,1833 197×38 | ÔNG CAO VĂN TRUNG / BÀ NGUYỄN KIM HƯỜNG / | bGyYSyZWdbGFyLTIwMjUwNzAzMDgyM 12px/19.2px 400 rgb(127, 6, 6) uppercase center
+PARAGRAPH34 | 223,1833 203×38 | ÔNG CAO VĂN TRUNG / BÀ NGUYỄN KIM HƯỜNG / | Trirong 12px/19.2px 400 rgb(127, 6, 6) uppercase center
+IMAGE6 | 129,1889 175×176 | bg 06-imgi_16_85132f8c-3419-4cbe-8a31-0fda94511dfe-20261.png crop 100.6% 0% 0%
+BOX3 | 21,2104 391×327 | bg rgba(65, 94, 52, 0.1)
+PARAGRAPH25 | 5,2116 420×34 | BỮA CƠM THÂN MẬT | Noto Serif 21px/33.6px 700 rgb(65, 94, 52) uppercase center | fadeInDown 4s
+PARAGRAPH29 | 5,2161 420×26 | ĐƯỢC TỔ CHỨC VÀO LÚC 17:30, THỨ SÁU / | Noto Serif 16px/25.6px 400 rgb(65, 94, 52) uppercase center
+PARAGRAPH30 | 156,2174 118×112 | 18 | bGyYSyZWdbGFyLTIwMjUwNzAzMDgyM 70px/112px 400 rgb(127, 6, 6)  center | fadeIn 5s
+LINE15 | 51,2202 105×17
+LINE13 | 273,2203 105×17
+PARAGRAPH31 | 51,2217 105×30 | THÁNG 10 / | bGyYSyZWdbGFyLTIwMjUwNzAzMDgyM 19px/30.4px 400 rgb(127, 6, 6)  center | fadeInLeft 4s
+PARAGRAPH32 | 273,2218 106×30 | NĂM 2026 / | bGyYSyZWdbGFyLTIwMjUwNzAzMDgyM 19px/30.4px 400 rgb(127, 6, 6)  center | fadeInRight 4s
+LINE16 | 51,2245 105×17
+LINE14 | 273,2246 105×17
+PARAGRAPH27 | 5,2268 420×24 | (Tức ngày 11 tháng 11 năm Bính Ngọ) / | Quicksand 15px/24px 400 rgb(65, 94, 52)  center
+PARAGRAPH28 | 5,2301 420×40 | TẠI TƯ GIA NHÀ GÁI / | Trirong 25px/40px 400 rgb(65, 94, 52) uppercase center
+PARAGRAPH24 | 21,2345 391×21 | Thôn An Lương, xã Vĩnh Hải, huyện Vĩnh Bảo, TP Hải Phòng / | Quicksand 13px/20.8px 400 rgb(65, 94, 52)  center
+BUTTON_TEXT3 | 118,2382 195×32 | XEM VỊ TRÍ | bGyYSyZWdbGFyLTIwMjUwNzAzMDgyM 15px/24px 400 rgb(255, 255, 255)  center
+BUTTON3 | 123,2383 185×30 | XEM VỊ TRÍ | bGyYSyZWdbGFyLTIwMjUwNzAzMDgyM 15px/24px 400 rgb(255, 255, 255)  center | transform matrix(1.0556, 0, 0, 1.0556, 0, 0) | pulse 2s
+GROUP43 | 5,2441 422×253 | TẠI TƯ GIA NHÀ GÁI / 18 / THÁNG 10 / NĂM 2026 / LỄ THÀNH HÔN | Trirong 25px/40px 400 rgb(65, 94, 52) uppercase center
+BOX4 | 21,2441 391×253 | bg rgba(65, 94, 52, 0.1)
+PARAGRAPH39 | 5,2453 420×34 | LỄ THÀNH HÔN | Noto Serif 21px/33.6px 700 rgb(65, 94, 52) uppercase center | fadeInDown 4s
+PARAGRAPH42 | 5,2498 420×26 | ĐƯỢC TỔ CHỨC VÀO LÚC 17:30, THỨ SÁU / | Noto Serif 16px/25.6px 400 rgb(65, 94, 52) uppercase center
+PARAGRAPH35 | 156,2511 118×112 | 18 | bGyYSyZWdbGFyLTIwMjUwNzAzMDgyM 70px/112px 400 rgb(127, 6, 6)  center | fadeIn 5s
+LINE19 | 51,2539 105×17
+LINE17 | 273,2540 105×17
+PARAGRAPH36 | 51,2554 105×30 | THÁNG 10 / | bGyYSyZWdbGFyLTIwMjUwNzAzMDgyM 19px/30.4px 400 rgb(127, 6, 6)  center | fadeInLeft 4s
+PARAGRAPH37 | 273,2555 106×30 | NĂM 2026 / | bGyYSyZWdbGFyLTIwMjUwNzAzMDgyM 19px/30.4px 400 rgb(127, 6, 6)  center | fadeInRight 4s
+LINE20 | 51,2582 105×17
+LINE18 | 273,2583 105×17
+PARAGRAPH40 | 5,2605 420×24 | (Tức ngày 11 tháng 11 năm Bính Ngọ) / | Quicksand 15px/24px 400 rgb(65, 94, 52)  center
+PARAGRAPH41 | 7,2644 420×40 | TẠI TƯ GIA NHÀ GÁI / | Trirong 25px/40px 400 rgb(65, 94, 52) uppercase center
+GROUP20 | 5,2713 420×368 | Two hearts, one love, / one beautiful journey / | MSAoMSkudHRm 28px/44.8px 400 rgb(255, 255, 255)  center
+IMAGE7 | 5,2713 420×368 | bg 07-imgi_10_06_xnd8lssqzs_5yboqh-20261213065055-dnn4c.png crop 99.5% 0.5% -15.5%
+BOX5 | 5,2894 420×187 | opacity 0.5
+PARAGRAPH43 | 5,2957 420×90 | Two hearts, one love, / one beautiful journey / | MSAoMSkudHRm 28px/44.8px 400 rgb(255, 255, 255)  center | fadeInUp 4s
+PARAGRAPH44 | 215,3137 210×64 | Chú rể | ZmZmZmFhLnRZg 40px/64px 400 rgb(120, 4, 5)  center
+IMAGE9 | 46,3154 178×212 | bg 08-1-102-20261213072334-jpim2.jpg crop 147.5% -26.4% -35.9% | transform matrix(0.990268, -0.139173, 0.139173, 0.990268, 0, 0) | rotateInDownLeft 3s
+HEADLINE31 | 220,3193 205×37 | QUANG VINH / | Trirong 23px/36.8px 400 rgb(127, 6, 6) uppercase center
+IMAGE13 | 241,3200 64×272 | bg 09-imgi_2_6c3b3f30-de9d-4edd-9244-11a1b48ac4b5-202612.png crop 125% 0% 0% | transform matrix(0.544639, 0.838671, -0.838671, 0.544639, 0, 0)
+IMAGE14 | 224,3233 55×223 | bg 10-imgi_2_6c3b3f30-de9d-4edd-9244-11a1b48ac4b5-202612.png crop 119.3% 0% 0% | transform matrix(0.866025, 0.5, -0.5, 0.866025, 0, 0)
+GROUP22 | 173,3269 106×163
+IMAGE11 | 178,3269 101×134 | bg 11-imgi_11_f43ee2d0-5b8a-4fab-a0cf-4a4c0b5d7bb3-20261.png crop 100% 0% 0%
+IMAGE12 | 173,3294 84×138 | bg 12-imgi_17_eac7e0b7-4ce0-41c9-ac8e-e68311d56d3c-20261.png crop 163.4% -33.4% -8.2%
+IMAGE10 | 215,3340 178×212 | bg 13-1-107-20261213072335-zbfz3.jpg crop 112.4% 0% 0% | transform matrix(0.992546, 0.121869, -0.121869, 0.992546, 0, 0) | rotateInUpLeft 3s
+PARAGRAPH46 | 5,3409 191×64 | Cô dâu | ZmZmZmFhLnRZg 40px/64px 400 rgb(65, 34, 1)  center
+HEADLINE32 | 5,3469 205×37 | THÚY HƯỜNG / | Trirong 23px/36.8px 400 rgb(127, 6, 6) uppercase center
+HEADLINE33 | 22,3611 386×202 | Tình yêu của anh và em là một hành trình kỳ diệu, vượt qua b | Dancing Script 18px/28.8px 400 rgb(120, 4, 5)  center
+GROUP24 | 15,3838 404×138 | Our memories / "Từ những lần gặp gỡ đầu tiên đến hôm nay, ch | dXZuaVjaHVZWyLTIwMjYwNjAxMTEwM 40px/64px 400 rgb(255, 255, 255)  start
+GROUP25 | 15,3838 401×64 | Our memories | dXZuaVjaHVZWyLTIwMjYwNjAxMTEwM 40px/64px 400 rgb(255, 255, 255)  start
+PARAGRAPH47 | 15,3838 401×64 | Our memories | dXZuaVjaHVZWyLTIwMjYwNjAxMTEwM 40px/64px 400 rgb(255, 255, 255)  start
+LINE21 | 199,3871 216×18
+PARAGRAPH48 | 18,3899 401×77 | "Từ những lần gặp gỡ đầu tiên đến hôm nay, chúng tôi đã tìm  | aMtYmVsbGVybNlLTIwMjYwMTIMTAxM 16px/25.6px 400 rgb(255, 255, 255)  start
+GROUP26 | 21,3990 387×1498
+IMAGE15 | 23,3990 186×285 | bg 14-1-106-20261213072335-s4c7t.jpg crop 101.1% 0% 0% | border 2px rgb(255, 255, 255) r0px | fadeInLeft 2s
+IMAGE16 | 216,3990 192×284 | bg 15-1-101-20261213072329-f16n1.jpg crop 100% 0% 0% | border 2px rgb(255, 255, 255) r2px | fadeInRight 3s
+IMAGE22 | 23,4283 186×294 | bg 16-1-105-20261213072335-7w07a.jpg crop 100% 0% 0% | border 2px rgb(255, 255, 255) r0px | fadeInLeft 3s
+IMAGE21 | 217,4283 192×294 | bg 17-1-104-20261213072335-wekob.jpg crop 110.7% -3.9% -0.7% | border 2px rgb(255, 255, 255) r0px | fadeInRight 3s
+IMAGE24 | 22,4584 187×298 | bg 18-1-95-20261213072328-liwnh.jpg crop 111.2% -7.4% -3.5% | border 2px rgb(255, 255, 255) r0px | fadeInLeft 3s
+IMAGE23 | 216,4584 192×298 | bg 19-1-96-20261213072328-ig4ma.jpg crop 105.7% -6.8% -1.7% | border 2px rgb(255, 255, 255) r0px | fadeInRight 3s
+IMAGE18 | 21,4889 187×294 | bg 20-1-98-20261213072328-9kqt-.jpg crop 100% 0% 0% | border 2px rgb(255, 255, 255) r0px | fadeInLeft 3s
+IMAGE17 | 217,4889 190×293 | bg 21-1-108-20261213072335-0j8oy.jpg crop 103.9% -3.9% -0.7% | border 2px rgb(255, 255, 255) r0px | fadeInRight 3s
+IMAGE20 | 21,5189 187×298 | bg 22-1-94-20261213072328-3l6kp.jpg crop 111.2% -7.4% -3.5% | border 2px rgb(255, 255, 255) r0px | fadeInLeft 3s
+IMAGE19 | 216,5190 192×298 | bg 23-1-99-20261213072328-jgtpl.jpg crop 105.7% -6.8% -1.7% | border 2px rgb(255, 255, 255) r0px | fadeInRight 3s
+GROUP44 | -377,5498 802×301 | Bạn sẽ tham dự chứ? / Có, tôi sẽ tham dự / Tôi bận, rất tiếc | ZmZmZmFhLnRZg 38px/60.8px 400 rgb(120, 4, 5)  center
+PARAGRAPH49 | 5,5498 420×61 | Xác Nhận Tham Dự / | ZmZmZmFhLnRZg 38px/60.8px 400 rgb(120, 4, 5)  center | fadeInDown 4s
+PARAGRAPH50 | 5,5559 420×48 | Hãy xác nhận tham dự để chúng mình chuẩn / bị đón tiếp thật  | bGyYSyZWdbGFyLTIwMjUwNzAzMDgyM 15px/24px 400 rgb(120, 4, 5)  center
+HTML_CODE5 | -377,5615 382×184
+HTML_CODE4 | 20,5616 392×184 | Bạn sẽ tham dự chứ? / Có, tôi sẽ tham dự / Tôi bận, rất tiếc
+BUTTON6 | 70,6045 289×45 | GỬI QUÀ MỪNG CƯỚI | bGyYSyZWdbGFyLTIwMjUwNzAzMDgyM 15px/24px 400 rgb(120, 4, 5)  center | border 1px rgb(120, 4, 5) r100px
+BUTTON_TEXT6 | 72,6046 287×43 | GỬI QUÀ MỪNG CƯỚI | bGyYSyZWdbGFyLTIwMjUwNzAzMDgyM 15px/24px 400 rgb(120, 4, 5)  center
+GROUP45 | 84,6047 263×41 | GỬI QUÀ MỪNG CƯỚI | bGyYSyZWdbGFyLTIwMjUwNzAzMDgyM 15px/24px 400 rgb(120, 4, 5)  center | transform matrix(1.09887, 0, 0, 1.09887, 0, 0) | pulse 3s
+SHAPE6 | 119,6054 19×28
+IMAGE27 | 5,6122 420×472 | bg 24-imgi_5_08_kq871xw5rr_wxiaom-20261213065055-nfood.jpg crop 100.5% -0.3% -4.1%
+GROUP31 | 5,6322 420×272 | Thank You / Từ tận đáy lòng, chúng mình cảm ơn bạn đã dành t | ZmZmZmFhLnRZg 48px/76.8px 400 rgb(255, 255, 255)  center
+BOX6 | 6,6322 419×272
+GROUP32 | 5,6415 420×148 | Thank You / Từ tận đáy lòng, chúng mình cảm ơn bạn đã dành t | ZmZmZmFhLnRZg 48px/76.8px 400 rgb(255, 255, 255)  center
+PARAGRAPH51 | 5,6415 420×77 | Thank You | ZmZmZmFhLnRZg 48px/76.8px 400 rgb(255, 255, 255)  center | opacity 0.995069 transform matrix(1, 0, 0, 1, 0, -0.0986256) | fadeInDown 5s
+PARAGRAPH52 | 40,6496 362×67 | Từ tận đáy lòng, chúng mình cảm ơn bạn đã dành tình cảm và s | MWZdiaXAtYXNraWxvbiyMDIMDUyNzA 14px/22.4px 400 rgb(255, 255, 255)  center
+GROUP33 | 6,6595 420×44 | Thiệp Cưới Online  Love Card | Literata 16px/25.6px 400 rgb(255, 255, 255)  center
+BOX7 | 6,6595 420×44 | bg rgb(127, 6, 6)
+GROUP34 | 46,6598 346×35 | Thiệp Cưới Online  Love Card | Literata 16px/25.6px 400 rgb(255, 255, 255)  center
+SHAPE4 | 116,6598 34×35
+SHAPE5 | 46,6600 32×33
+SHAPE3 | 82,6600 32×32
+HEADLINE36 | 157,6602 235×26 | Thiệp Cưới Online  Love Card | Literata 16px/25.6px 400 rgb(255, 255, 255)  center

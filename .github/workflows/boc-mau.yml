@@ -1,0 +1,45 @@
+name: Bóc mẫu thiệp (ladi-dump)
+
+# Chỉ chạy khi có người bấm: mở trang mẫu, lấy toạ độ / màu / font / ảnh để dựng mẫu mới theo skill wedding-invite.
+on:
+  workflow_dispatch:
+    inputs:
+      mau:
+        description: "Tên mẫu trên lovecard.click (vd mau63, thiepso07)"
+        required: true
+        default: mau63
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MAU: ${{ inputs.mau }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Bóc mẫu
+        run: |
+          set -euo pipefail
+          [[ "$MAU" =~ ^[a-zA-Z0-9-]+$ ]] || { echo "::error::Tên mẫu chỉ gồm chữ, số, gạch ngang."; exit 1; }
+          sudo apt-get install -y -qq python3-pil >/dev/null  # đổi WebP → PNG
+          npm i --prefix "$RUNNER_TEMP/pw" playwright-core@1.49.1 >/dev/null
+          node .claude/skills/wedding-invite/scripts/ladi-dump.cjs "$RUNNER_TEMP/pw" "https://www.lovecard.click/$MAU" "$RUNNER_TEMP/mau"
+          find "$RUNNER_TEMP/mau" -type f | wc -l
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mau-${{ inputs.mau }}
+          path: ${{ runner.temp }}/mau
+          retention-days: 1
+          if-no-files-found: error

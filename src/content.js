@@ -1,19 +1,19 @@
 /** Nội dung chữ — chỉnh sửa tại đây, không cần đụng layout */
 
-const ADDRESS_BRIDE = '382 Ngô Quyền, Phường Lào Cai, Thành phố Lào Cai';
-const ADDRESS_GROOM = 'Xã Chất Bình, Tỉnh Ninh Bình';
+const ADDRESS_BRIDE = 'Thôn Nam Liên, Xã Hải Châu, Tỉnh Nghệ An';
+const ADDRESS_GROOM = 'Thôn An Lễ, Xã Sơn Tiến, Tỉnh Hà Tĩnh';
 
 /** father / mother / address: để null nếu không muốn hiển thị */
 const BRIDE_SIDE = {
   label: 'Nhà Gái',
-  father: 'Vũ Văn Đông',
-  mother: 'Nguyễn Thị Vang',
+  father: 'Vũ Văn Lâm',
+  mother: 'Trương Thị Lan',
   address: ADDRESS_BRIDE,
 };
 const GROOM_SIDE = {
   label: 'Nhà Trai',
-  father: 'Trần Văn Phong',
-  mother: 'Đỗ Thị Bích',
+  father: 'Nguyễn Văn Quốc',
+  mother: 'Hồ Thị Minh',
   address: ADDRESS_GROOM,
 };
 
@@ -21,8 +21,8 @@ export const content = {
   hero: {
     subtitle: 'Save The Date',
     /** Hiển thị theo đúng thứ tự này (bản nhà trai: chú rể trước) */
-    names: ['Xuân Bình', 'Huyền Trang'],
-    dateLine: '14 . 11 . 2026',
+    names: ['Tiến Mạnh', 'Vũ Hoa'],
+    dateLine: '02 . 02 . 2027',
     /** Câu tiếng Anh dưới chữ lồng */
     quote: 'We step into a new chapter together, hand in hand, ready to build our home and embrace a lifetime of love.',
   },
@@ -31,7 +31,7 @@ export const content = {
     /** Hai cột gia đình, hiển thị trái → phải theo thứ tự này */
     sides: [GROOM_SIDE, BRIDE_SIDE],
     /** Tên chú rể & cô dâu — dòng tên lớn giữa thiệp */
-    fullNames: ['Xuân Bình', 'Huyền Trang'],
+    fullNames: ['Tiến Mạnh', 'Vũ Hoa'],
   },
 
   invitation: {
@@ -40,32 +40,23 @@ export const content = {
     defaultGuest: 'Quý khách',
     title: 'Tham Dự Tiệc Mừng Lễ Thành Hôn\nCủa Hai Con Chúng Tôi',
     /** Chữ đè lên 3 ảnh */
-    dateParts: ['14', '11', '2026'],
+    dateParts: ['02', '02', '2027'],
   },
 
   events: {
     mapLabel: 'Xem chỉ đường',
     items: [
       {
-        id: 'tiec-thanh-hon',
-        title: 'Tiệc Mừng Lễ Thành Hôn',
-        time: '10:00, Thứ Bảy',
-        /** dd. mm. yyyy */
-        date: '14. 11. 2026',
-        lunar: '( Tức Ngày 06 Tháng 10 Năm Bính Ngọ )',
-        /** Toạ độ ghim khách gửi (issue #32) */
-        places: [{ label: 'Tư Gia Nhà Trai', address: ADDRESS_GROOM, mapQuery: '20.128537,106.125285' }],
-      },
-      {
         id: 'thanh-hon',
-        /** Cùng ngày, cùng nơi với tiệc → thu nhỏ, không lặp ô ngày lớn */
-        compact: true,
-        title: 'Lễ Thành Hôn',
-        time: '09:00, Thứ Bảy',
-        date: '14. 11. 2026',
-        lunar: '( Tức Ngày 06 Tháng 10 Năm Bính Ngọ )',
-        places: [],
+        title: 'Tiệc Mừng Lễ Thành Hôn',
+        time: '10:30, Thứ Ba',
+        /** dd. mm. yyyy */
+        date: '02. 02. 2027',
+        lunar: '( Tức Ngày 26 Tháng 12 Năm Bính Ngọ )',
+        /** TODO: khách chưa gửi toạ độ ghim — nút chỉ đường đang tìm theo địa chỉ (thêm mapQuery) */
+        places: [{ label: 'Tư Gia Nhà Trai', address: ADDRESS_GROOM }],
       },
+      /** TODO: khách chưa cho giờ làm lễ — có thì thêm một mục ở đây */
     ],
   },
 
@@ -75,26 +66,25 @@ export const content = {
   /** Lịch trình — tối đa 4 mốc trên đường cong; icon: bouquet | toast | rings | fork */
   timeline: {
     title: 'Timeline',
-    /** Ngày nổi bật dưới tiêu đề — các mốc bên dưới chỉ ghi giờ */
-    dateBadge: 'Thứ Bảy · 14.11.2026',
+    dateBadge: null,
     items: [
-      { time: '09:00', label: 'Lễ Thành Hôn', icon: 'rings' },
-      { time: '10:00', label: 'Khai Tiệc', icon: 'fork' },
+      { time: '10:30 - 27/01', label: 'Tiệc Nhà Gái', icon: 'bouquet' },
+      { time: '10:30 - 02/02', label: 'Tiệc Nhà Trai', icon: 'rings' },
     ],
   },
 
   /** Bộ đếm ngược — để null thì ẩn */
   countdown: {
     title: 'Countdown',
-    /** Giờ Việt Nam (+07:00) — Tiệc Mừng Lễ Thành Hôn 10:00 14/11/2026 */
-    target: '2026-11-14T10:00:00+07:00',
+    /** Giờ Việt Nam (+07:00) — Tiệc Mừng Lễ Thành Hôn 10:30 02/02/2027 */
+    target: '2027-02-02T10:30:00+07:00',
     labels: ['Ngày', 'Giờ', 'Phút', 'Giây'],
   },
 
   calendar: {
     title: 'Save The Date',
     /** Ngày khoanh tim trên lịch tháng — để null thì ẩn lịch */
-    dateIso: '2026-11-14',
+    dateIso: '2027-02-02',
   },
 
   moments: {
@@ -111,8 +101,8 @@ export const content = {
      */
     endpoint: 'https://script.google.com/macros/s/AKfycbxGFb49383QZuzEF1D_sx_JSNSCecscN3j2aZShNuCGpbDiKK9bwoPawGo5Y_pKbacu/exec',
     /** Slug riêng của thiệp trong script dùng chung — không đổi sau khi đã có lời chúc */
-    coupleId: 'xuan-binh-huyen-trang-nha-trai',
-    coupleName: 'Xuân Bình & Huyền Trang (nhà trai)',
+    coupleId: 'tien-manh-vu-hoa-nha-trai',
+    coupleName: 'Tiến Mạnh & Vũ Hoa (nhà trai)',
     /** false = tạm ẩn toàn bộ form gửi lời chúc & xác nhận */
     show: true,
     /** false = tạm ẩn ô xác nhận tham dự & số người, chỉ nhận lời chúc */
@@ -140,11 +130,11 @@ export const content = {
     copyLabel: 'Copy STK',
     copiedLabel: 'Đã copy',
     saveQrLabel: 'Lưu ảnh QR',
-    /** QR chú rể gửi — đã giải mã: BIN 970422 (MB Bank), STK khớp chữ trên ảnh */
+    /** QR khách gửi — đã giải mã: BIN 970422 (MB Bank), STK khớp chữ trên ảnh */
     accounts: [
       {
-        holder: 'TRAN XUAN BINH',
-        number: '0560126105008',
+        holder: 'NGUYEN TIEN MANH',
+        number: '959521091995',
         bank: 'MB Bank',
         qr: '/images/qr-mb.png',
       },
@@ -154,7 +144,7 @@ export const content = {
   thanks: {
     title: 'Thank You',
     text: 'Từ tận đáy lòng, chúng mình cảm ơn bạn đã dành tình cảm và sự hiện diện cho ngày vui này. Chính bạn đã góp phần làm nên một kỷ niệm hạnh phúc mà chúng mình sẽ luôn trân trọng.',
-    sign: 'Xuân Bình & Huyền Trang',
+    sign: 'Tiến Mạnh & Vũ Hoa',
   },
 
   /** Nhạc nền — file đặt trong public/ (vd: public/music/music.mp3 → /music/music.mp3) */

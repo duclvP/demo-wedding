@@ -11,7 +11,7 @@ on:
         type: string
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   dump:
@@ -37,9 +37,14 @@ jobs:
           node .claude/skills/wedding-invite/scripts/ladi-dump.cjs "$RUNNER_TEMP/pw" "https://www.lovecard.click/$MAU" "$RUNNER_TEMP/mau"
           find "$RUNNER_TEMP/mau" -type f | wc -l
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: mau-${{ inputs.mau }}
-          path: ${{ runner.temp }}/mau
-          retention-days: 1
-          if-no-files-found: error
+      - name: Ghi kết quả vào nhánh tạm tmp-boc-<mẫu> (lấy xong thì xoá)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/mau"
+          git init -q -b "tmp-boc-$MAU"
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "tạm: kết quả bóc $MAU, xoá sau khi dùng"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "tmp-boc-$MAU"

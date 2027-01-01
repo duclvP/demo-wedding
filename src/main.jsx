@@ -1,6 +1,6 @@
 import React, { memo, useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Check, Copy, Download, Gift, MapPin, Volume2, VolumeX, X } from "lucide-react";
+import { Check, Copy, Download, Feather, Gift, MessageCircleHeart, Volume2, VolumeX, X } from "lucide-react";
 import { content } from "./content.js";
 import { images } from "./image.js";
 import "./index.css";
@@ -206,7 +206,7 @@ const BackgroundMusic = memo(function BackgroundMusic({ src, volume }) {
 
       <div
         data-music-control
-        className="fixed bottom-5 left-5 z-[150] flex max-w-[min(100vw-2rem,18rem)] flex-col items-start gap-2"
+        className="pointer-events-none fixed bottom-5 right-4 z-[150] flex max-w-[min(100vw-2rem,18rem)] flex-col items-end gap-2"
       >
         {loadError && (
           <p className="rounded-xl border border-red-200 bg-white/95 px-3 py-2 text-xs text-red-700 shadow-md">
@@ -218,7 +218,7 @@ const BackgroundMusic = memo(function BackgroundMusic({ src, volume }) {
           onClick={toggle}
           title={playing ? "Tạm dừng nhạc" : "Bật nhạc nền"}
           aria-label={playing ? "Tạm dừng nhạc nền" : "Phát nhạc nền"}
-          className="music-btn relative flex h-11 w-11 items-center justify-center rounded-full bg-black/30 text-white transition-colors hover:bg-black/45 active:animate-press"
+          className="music-btn pointer-events-auto relative flex h-11 w-11 items-center justify-center rounded-full bg-black/30 text-white transition-colors hover:bg-black/45 active:animate-press"
         >
           {playing && (
             <>
@@ -370,21 +370,6 @@ function Frame({ H, className = "", style, children }) {
   );
 }
 
-/** Ly sâm banh chạm nhau — vẽ nét cùng kiểu icon timeline của mẫu */
-function ToastIcon({ className = "" }) {
-  return (
-    <svg viewBox="0 0 64 80" className={className} fill="none" stroke="#7f0606" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M10 22 L22 18 L28 40 C 29 46 25 50 20 51 C 15 52 11 49 10 44 Z" />
-      <path d="M20 51 L24 68 M17 70 L31 66" />
-      <path d="M11 30 L25 26" />
-      <path d="M54 22 L42 18 L36 40 C 35 46 39 50 44 51 C 49 52 53 49 54 44 Z" />
-      <path d="M44 51 L40 68 M33 66 L47 70" />
-      <path d="M53 30 L39 26" />
-      <path d="M32 4 L32 12 M24 8 L27 13 M40 8 L37 13" />
-    </svg>
-  );
-}
-
 function mapUrl(address) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 }
@@ -447,60 +432,26 @@ function useGuestName(fallback) {
 
 const RED = "#7f0606";
 
-/** Bìa: ảnh lớn 420×630, "SAVE the DATE" + tên đè phần dưới */
-function Cover({ c, names }) {
-  const b = boxIn(630);
+/** Bìa 420×576: ảnh lớn, dải đỏ trong suốt có WEDDING + tên + ngày */
+function Cover({ c }) {
+  const b = boxIn(576);
   return (
-    <Frame H={630} className="overflow-hidden text-white">
-      <img src={images.hero} alt={names.join(" & ")} className="absolute inset-0 h-full w-full object-cover object-top" />
-      <div className="absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-b from-transparent to-black/45" />
-      <div style={b(35, 393, 215, 112)}>
-        <Reveal variant="left" duration={3}>
-          <p className="font-didot leading-[1.6] whitespace-nowrap" style={{ fontSize: fz(70) }}>SAVE</p>
+    <Frame H={576} className="overflow-hidden text-center text-white">
+      <img src={images.hero} alt={c.names.join(" & ")} className="absolute inset-0 h-full w-full object-cover object-top" />
+      <div style={{ ...b(0, 376, 420, 148), background: "rgba(120,4,6,0.38)" }} />
+      <div style={b(0, 376, 420, 72)}>
+        <Reveal variant="down" duration={3}>
+          <p className="font-lora uppercase leading-[1.6] text-white/80" style={{ fontSize: fz(45) }}>{c.kicker}</p>
         </Reveal>
       </div>
-      <div style={b(48, 468, 92, 128)}>
-        <Reveal variant="fade" duration={3}>
-          <p className="font-pinyon text-center leading-[1.6]" style={{ fontSize: fz(66) }}>the</p>
-        </Reveal>
-      </div>
-      <div style={b(150, 476, 270, 112)}>
-        <Reveal variant="right" duration={3}>
-          <p className="font-didot leading-[1.6] whitespace-nowrap" style={{ fontSize: fz(70) }}>DATE</p>
-        </Reveal>
-      </div>
-      <div style={b(0, 574, 390, 40)}>
-        <Reveal variant="right" duration={3}>
-          <h1 className="font-didot uppercase text-right whitespace-nowrap leading-[1.6]" style={{ fontSize: fz(25) }}>
-            {names[0]} &amp; {names[1]}
+      <div style={b(0, 440, 420, 76)}>
+        <Reveal variant="up" duration={3}>
+          <h1 className="font-cormorant font-semibold uppercase leading-[1.5] whitespace-nowrap" style={{ fontSize: fz(31) }}>
+            {c.names[0]} &amp; {c.names[1]}
           </h1>
+          <p className="font-trirong leading-[1.6]" style={{ fontSize: fz(18) }}>{c.dateLine}</p>
         </Reveal>
       </div>
-    </Frame>
-  );
-}
-
-/** Chữ lồng 2 chữ cái đầu + câu tiếng Anh */
-function Monogram({ initials, quote }) {
-  const b = boxIn(176);
-  return (
-    <Frame H={176} style={{ color: RED }}>
-      <Reveal variant="fade" duration={3}>
-        <div className="absolute inset-0" style={{ color: RED }}>
-          <span className="font-didot leading-[1.6]" style={{ ...b(163, 4, 56, 70), fontSize: fz(44), textAlign: "center" }}>
-            {initials[0]}
-          </span>
-          <span className="font-guest leading-[1.6] opacity-60" style={{ ...b(170, 10, 72, 63), fontSize: fz(40), textAlign: "center" }}>
-            &amp;
-          </span>
-          <span className="font-didot leading-[1.6]" style={{ ...b(202, 33, 54, 70), fontSize: fz(44), textAlign: "center" }}>
-            {initials[1]}
-          </span>
-        </div>
-      </Reveal>
-      <p className="font-taviraj text-center leading-[1.6]" style={{ ...b(60, 117, 301, 40), fontSize: fz(11), color: RED }}>
-        {quote}
-      </p>
     </Frame>
   );
 }
@@ -514,58 +465,41 @@ function DateStrip({ parts }) {
       {images.dateStrip.map((src, i) => (
         <div key={i} className="overflow-hidden border-[3px] border-[#dcc4c3]" style={b(xs[i], 0, 131, 196)}>
           <img src={src} alt="" className="h-full w-full object-cover object-top" loading="lazy" />
-          <div className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-b from-transparent to-black/35" />
-          <div className="absolute inset-x-0 top-[66%]">
-            <Reveal variant="up" duration={3} delay={i * 150}>
-              <p className="font-didot text-center text-white leading-[1.6]" style={{ fontSize: fz(35) }}>
-                {parts[i]}
-              </p>
-            </Reveal>
-          </div>
+          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-black/40" />
+          <p className="absolute inset-x-0 top-[61%] text-center font-tinos leading-[1.6] text-white" style={{ fontSize: fz(i === 2 ? 44 : 48) }}>
+            {parts[i]}
+          </p>
         </div>
       ))}
     </Frame>
   );
 }
 
-const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-const MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const WEEKDAYS = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
 
-/** Lịch tháng: tên tháng viết tay, ngày cưới in trên tim vân tay */
+/** Lịch tháng: ngày cưới in trên tim vân tay */
 function MonthCalendar({ dateIso }) {
   const [y, m, d] = dateIso.split("-").map(Number);
   const daysInMonth = new Date(y, m, 0).getDate();
   /** Lịch bắt đầu từ Thứ Hai */
   const lead = (new Date(y, m - 1, 1).getDay() + 6) % 7;
   const cells = [...Array(lead).fill(null), ...Array.from({ length: daysInMonth }, (_, i) => i + 1)];
-
   return (
-    <div style={{ color: RED }}>
-      <p className="font-guest text-center leading-[1.6]" style={{ fontSize: fz(38) }}>
-        {MONTHS_EN[m - 1]}
-      </p>
-      <div className="mx-auto w-[78%] translate-x-[1%]">
-        <div className="grid grid-cols-7 font-montserrat font-bold uppercase" style={{ fontSize: fz(12.5) }}>
-          {WEEKDAYS.map((w) => (
-            <span key={w} className="text-center">{w}</span>
-          ))}
-        </div>
-        <div className="grid grid-cols-7 font-lora mt-[3%]" style={{ fontSize: fz(14) }}>
-          {cells.map((day, i) =>
-            day === d ? (
-              <span key={i} className="relative flex aspect-[46/41] items-center justify-center">
-                <span className="absolute inset-0 flex items-center justify-center">
-                  <img src={images.deco.heart} alt="" className="w-[100%] max-w-none animate-pulse-soft" />
-                </span>
-                <span className="relative font-bold text-white [text-shadow:0_0_3px_rgba(127,6,6,0.6)]">{day}</span>
-              </span>
-            ) : (
-              <span key={i} className="flex aspect-[46/41] items-center justify-center">
-                {day ?? ""}
-              </span>
-            ),
-          )}
-        </div>
+    <div className="mx-auto w-[88%]" role="img" aria-label={`Lịch tháng ${m} năm ${y}, ngày cưới ${d}`}>
+      <div className="grid grid-cols-7 font-lora font-bold" style={{ fontSize: fz(15) }}>
+        {WEEKDAYS.map((w) => (
+          <span key={w} className="text-center">{w}</span>
+        ))}
+      </div>
+      <div className="mt-[3%] grid grid-cols-7 font-lora" style={{ fontSize: fz(15) }}>
+        {cells.map((day, i) => (
+          <span key={i} className="relative flex aspect-[53/46] items-center justify-center">
+            {day === d && (
+              <img src={images.deco.heart} alt="" className="absolute left-[2%] top-[-8%] w-[96%] max-w-none animate-pulse-soft" />
+            )}
+            <span className={day === d ? "relative font-bold text-white [text-shadow:0_0_3px_rgba(127,6,6,0.7)]" : "relative"}>{day ?? ""}</span>
+          </span>
+        ))}
       </div>
     </div>
   );
@@ -573,103 +507,64 @@ function MonthCalendar({ dateIso }) {
 
 function FamilySide({ side }) {
   return (
-    <div className="font-lora uppercase text-center" style={{ color: RED }}>
-      <h3 className="font-bold leading-[1.6]" style={{ fontSize: fz(15) }}>{side.label}</h3>
-      {side.father && (
-        <p className="leading-[1.6] mt-0.5" style={{ fontSize: fz(12) }}>Ông {side.father}</p>
-      )}
-      {side.mother && (
-        <p className="leading-[1.6]" style={{ fontSize: fz(12) }}>Bà {side.mother}</p>
-      )}
-      {side.address && (
-        <p className="font-quicksand normal-case leading-snug mt-1 opacity-80" style={{ fontSize: fz(11.5) }}>{side.address}</p>
-      )}
+    <div className="text-center font-lora uppercase">
+      <h3 className="font-bold leading-[1.6]" style={{ fontSize: fz(15.5) }}>{side.label}</h3>
+      {side.father && <p className="leading-[1.6]" style={{ fontSize: fz(12.5) }}><b>Ông</b> {side.father}</p>}
+      {side.mother && <p className="leading-[1.6]" style={{ fontSize: fz(12.5) }}><b>Bà</b> {side.mother}</p>}
     </div>
   );
 }
 
-/** Đoạn kẻ ngang hai bên tháng / năm */
-function Ruled({ children, variant }) {
-  return (
-    <Reveal variant={variant} duration={3}>
-      <div className="border-y border-[#7f0606]/70 py-[2px] text-center font-lora leading-[1.6]" style={{ fontSize: fz(20), width: "100%" }}>
-        {children}
-      </div>
-    </Reveal>
-  );
-}
+const GREEN = "#415e34";
 
-function EventBlock({ item, mapLabel }) {
+/** Thẻ sự kiện nền xanh nhạt bo góc */
+function EventCard({ item, mapLabel }) {
   const [dd, mm, yyyy] = item.date.split(/\.\s*/);
-  if (item.compact) {
-    return (
-      <div className="text-center font-lora opacity-80" style={{ color: RED }}>
-        <h3 className="font-bold uppercase leading-[1.6]" style={{ fontSize: fz(16) }}>{item.title}</h3>
-        <p className="uppercase leading-[1.6]" style={{ fontSize: fz(14) }}>
-          {item.time} · {dd}.{mm}.{yyyy}
-        </p>
-        <p className="font-quicksand italic leading-[1.6]" style={{ fontSize: fz(12) }}>{item.lunar}</p>
-      </div>
-    );
-  }
+  const ruled = "border-y border-[#7f0606] py-[3%] font-lora leading-[1.6]";
   return (
-    <div className="text-center font-lora" style={{ color: RED }}>
-      {item.badge && (
-        <p className="mx-auto mb-2 inline-block rounded-full px-[5%] py-[0.6%] font-bold uppercase tracking-wider text-white" style={{ background: RED, fontSize: fz(13) }}>
-          {item.badge}
-        </p>
-      )}
-      <Reveal variant="left" duration={3}>
-        <h3 className="font-bold uppercase leading-[1.6]" style={{ fontSize: fz(22) }}>{item.title}</h3>
+    <div className="mx-auto w-[93%] rounded-[26px] pb-[4.5%] pt-[3%] text-center" style={{ background: "rgba(65,94,52,0.1)", color: GREEN }}>
+      <Reveal variant="down" duration={3}>
+        <h3 className="font-notoserif font-bold uppercase leading-[1.6]" style={{ fontSize: fz(21) }}>{item.title}</h3>
       </Reveal>
-      <p className="uppercase leading-[1.6] mt-1" style={{ fontSize: fz(17) }}>{item.time}</p>
-      <div className="flex items-center justify-center" style={{ height: fz(78) }}>
-        <div className="w-[25%]">
-          <Ruled variant="left">THÁNG {Number(mm)}</Ruled>
-        </div>
-        <div className="w-[28%]">
-          <Reveal variant="fade" duration={4}>
-            <p className="leading-none" style={{ fontSize: fz(70) }}>{dd}</p>
-          </Reveal>
-        </div>
-        <div className="w-[25%]">
-          <Ruled variant="right">NĂM {yyyy}</Ruled>
-        </div>
+      <p className="mt-[2.5%] font-notoserif uppercase leading-[1.6]" style={{ fontSize: fz(15.5) }}>Được tổ chức vào lúc {item.time}</p>
+      <div className="flex items-center justify-center" style={{ height: fz(88), color: RED }}>
+        <div className="w-[27%]"><Reveal variant="left" duration={3}><p className={ruled} style={{ fontSize: fz(19) }}>THÁNG {Number(mm)}</p></Reveal></div>
+        <div className="w-[30%]"><Reveal variant="fade" duration={4}><p className="font-tinos leading-none" style={{ fontSize: fz(70) }}>{dd}</p></Reveal></div>
+        <div className="w-[27%]"><Reveal variant="right" duration={3}><p className={ruled} style={{ fontSize: fz(19) }}>NĂM {yyyy}</p></Reveal></div>
       </div>
-      <p className="font-quicksand italic leading-[1.6]" style={{ fontSize: fz(14) }}>{item.lunar}</p>
+      <p className="font-quicksand italic leading-[1.6]" style={{ fontSize: fz(15) }}>{item.lunar}</p>
       {item.places.map((place) => (
-        <div key={place.label} className="mt-2">
-          <Reveal variant="left" duration={3}>
-            <p className="uppercase leading-[1.6]" style={{ fontSize: fz(22) }}>{place.label}</p>
-          </Reveal>
-          <p className="font-quicksand leading-[1.6] px-[9%] mt-0.5" style={{ fontSize: fz(13) }}>
-            Địa chỉ: {place.address}
-          </p>
-          <a
-            href={mapUrl(place.mapQuery ?? place.address)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-3 inline-flex flex-col items-center font-bold uppercase animate-pulse-3"
-            style={{ fontSize: fz(15) }}
-          >
-            <MapPin className="h-[1.8em] w-[1.8em] fill-[#7f0606] text-[#f4f3f1]" strokeWidth={1.6} aria-hidden />
-            <span className="mt-1">{mapLabel}</span>
-          </a>
+        <div key={place.label} className="mt-[2%]">
+          <p className="font-trirong uppercase leading-[1.6]" style={{ fontSize: fz(25) }}>Tại {place.label}</p>
+          {place.address && (
+            <>
+              <p className="px-[4%] font-quicksand leading-[1.6]" style={{ fontSize: fz(13.5) }}>{place.address}</p>
+              <a
+                href={mapUrl(place.mapQuery ?? place.address)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-[4%] inline-flex min-h-[40px] w-[50%] items-center justify-center rounded-full font-lora text-white shadow animate-pulse-3"
+                style={{ background: GREEN, fontSize: fz(16) }}
+              >
+                {mapLabel}
+              </a>
+            </>
+          )}
         </div>
       ))}
     </div>
   );
 }
 
-/** Ảnh lớn có câu chữ viết tay đè phần dưới */
+/** Ảnh ngang có câu chữ viết tay đè phần dưới */
 function QuoteImage({ text }) {
   return (
-    <Frame H={595} className="overflow-hidden">
-      <img src={images.quote} alt="" className="absolute inset-0 h-full w-full object-cover object-top" loading="lazy" />
-      <div className="absolute inset-x-0 bottom-0 h-[40%] bg-gradient-to-b from-transparent to-black/45" />
-      <div className="absolute inset-x-0 top-[76%]">
+    <Frame H={368} className="overflow-hidden">
+      <img src={images.quote} alt="" className="absolute inset-0 h-full w-full object-cover object-[62%_0%]" loading="lazy" />
+      <div className="absolute inset-x-0 bottom-0 h-[52%] bg-gradient-to-b from-transparent to-black/60" />
+      <div className="absolute inset-x-0 top-[66%]">
         <Reveal variant="up" duration={3}>
-          <p className="font-pinyon whitespace-pre-line text-center text-white leading-[1.6]" style={{ fontSize: fz(28) }}>
+          <p className="whitespace-pre-line text-center font-pinyon leading-[1.5] text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.5)]" style={{ fontSize: fz(31) }}>
             {text}
           </p>
         </Reveal>
@@ -678,215 +573,80 @@ function QuoteImage({ text }) {
   );
 }
 
-/** Ô đặt chữ + icon cho 4 mốc trên đường cong của mẫu */
-const TIMELINE_SLOTS = [
-  { text: [121, 103], dot: [287, 141], icon: [158, 159, 49, 67], anim: "left" },
-  { text: [227, 242], dot: [172, 250], icon: [258, 303, 60, 72], anim: "left" },
-  { text: [19, 390], dot: [186, 394], icon: [53, 437, 55, 61], anim: "up" },
-  { text: [121, 556], dot: [309, 556], icon: [155, 612, 55, 61], anim: "right" },
-];
-/** Ô dùng theo số mốc — ít mốc thì bỏ ô giữa để mốc đầu / cuối vẫn ở hai đầu đường cong, trải đều hơn */
-const TIMELINE_ORDER = { 1: [0], 2: [0, 3], 3: [0, 2, 3], 4: [0, 1, 2, 3] };
-
-function TimelineIcon({ name, className }) {
-  if (name === "toast") return <ToastIcon className={className} />;
-  return <img src={images.deco[name]} alt="" className={`${className} object-contain`} loading="lazy" />;
-}
-
-function Timeline({ t }) {
-  const H = 776;
+/** Hai chân dung nghiêng, ở giữa là hoa + dấu sáp */
+function Portraits({ people }) {
+  const H = 462;
   const b = boxIn(H);
+  const photo = "h-full w-full object-cover object-top shadow-md";
+  const d = images.deco;
   return (
-    <Frame H={H} className="overflow-hidden">
-      <h2 className="font-pinyon text-center leading-[1.6]" style={{ ...b(0, 0, 420, 56), fontSize: fz(38), color: RED }}>
-        {t.title}
-      </h2>
-      {t.dateBadge && (
-        <div className="flex justify-center" style={b(0, 54, 420, 26)}>
-          <p className="rounded-full px-[5%] font-lora font-bold uppercase leading-[2] tracking-wider text-white" style={{ background: RED, fontSize: fz(14) }}>
-            {t.dateBadge}
-          </p>
-        </div>
-      )}
-      <div style={b(64, 76, 331, 549)}>
-        <img src={images.deco.timeline} alt="" className="absolute" style={{ width: "74.3%", left: "3%", top: "0.9%" }} />
+    <Frame H={H} className="overflow-hidden text-center">
+      <div style={b(44, 30, 178, 212)}>
+        <Reveal variant="left" duration={2} className="h-full" wrapClassName="h-full">
+          <img src={people[0].photo} alt={`${people[0].role} ${people[0].name}`} className={photo} style={{ transform: "rotate(-8deg)" }} loading="lazy" />
+        </Reveal>
       </div>
-      {t.items.slice(0, 4).map((item, i, list) => {
-        const s = TIMELINE_SLOTS[TIMELINE_ORDER[list.length][i]];
-        return (
-          <React.Fragment key={item.time}>
-            <span className="rounded-full" style={{ ...b(s.dot[0], s.dot[1], 10, 10), background: RED, height: "auto", aspectRatio: "1" }} />
-            <div style={b(s.text[0], s.text[1], 123)}>
-              <Reveal variant={s.anim} duration={3}>
-                <p className="font-lora font-bold text-center uppercase leading-[1.6]" style={{ fontSize: fz(14.5), color: RED }}>
-                  {item.time}
-                </p>
-                <p className="font-lora text-center uppercase leading-[1.6]" style={{ fontSize: fz(13), color: RED }}>
-                  {item.label}
-                </p>
-              </Reveal>
-            </div>
-            <div className="flex items-center justify-center" style={b(...s.icon)}>
-              <TimelineIcon name={item.icon} className="h-full w-full" />
-            </div>
-          </React.Fragment>
-        );
-      })}
-      <img
-        src={images.deco.callaCorner}
-        alt=""
-        className="pointer-events-none"
-        style={{ ...b(0, 603, 176, 172), transform: "rotate(90deg) scaleY(-1)" }}
-      />
+      <div style={b(212, 218, 178, 212)}>
+        <Reveal variant="right" duration={2} className="h-full" wrapClassName="h-full">
+          <img src={people[1].photo} alt={`${people[1].role} ${people[1].name}`} className={photo} style={{ transform: "rotate(7deg)" }} loading="lazy" />
+        </Reveal>
+      </div>
+      <img src={d.callaPurple} alt="" style={{ ...b(241, 64, 80, 272), transform: "rotate(57deg)" }} className="max-w-none" />
+      <img src={d.callaPurple} alt="" style={{ ...b(224, 97, 66, 223), transform: "rotate(30deg)" }} className="max-w-none" />
+      <img src={d.seal} alt="" style={b(178, 133, 101, 134)} />
+      <img src={d.bouquetGreen} alt="" style={b(150, 148, 130, 130)} className="object-contain" />
+      <div style={b(222, 14, 198, 110)}>
+        <p className="font-pinyon leading-[1.5]" style={{ fontSize: fz(38) }}>{people[0].role}</p>
+        <p className="font-cormorant font-semibold uppercase leading-[1.5] whitespace-nowrap" style={{ fontSize: fz(26) }}>{people[0].name}</p>
+      </div>
+      <div style={b(0, 292, 205, 110)}>
+        <p className="font-pinyon leading-[1.5]" style={{ fontSize: fz(38) }}>{people[1].role}</p>
+        <p className="font-cormorant font-semibold uppercase leading-[1.5] whitespace-nowrap" style={{ fontSize: fz(26) }}>{people[1].name}</p>
+      </div>
     </Frame>
   );
 }
 
-function useCountdown(targetIso) {
-  const target = new Date(targetIso).getTime();
-  const calc = () => Math.max(0, target - Date.now());
-  const [ms, setMs] = useState(calc);
-  useEffect(() => {
-    const t = setInterval(() => setMs(calc()), 1000);
-    return () => clearInterval(t);
-  }, [target]);
-  const s = Math.floor(ms / 1000);
-  return [Math.floor(s / 86400), Math.floor((s % 86400) / 3600), Math.floor((s % 3600) / 60), s % 60];
-}
-
-/** Đếm ngược đè lên ảnh lớn */
-function Countdown({ c }) {
-  const parts = useCountdown(c.target);
-  const b = boxIn(630);
-  const xs = [16, 116, 217, 317];
+/** "Our memories": nền đỏ, lưới ảnh 2 cột */
+function Memories({ m, list }) {
   return (
-    <Frame H={630} className="overflow-hidden text-white">
-      <img src={images.countdown} alt="" className="absolute inset-0 h-full w-full object-cover object-top" loading="lazy" />
-      <div className="absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-b from-transparent to-black/50" />
-      <div style={b(0, 428, 420, 64)}>
-        <Reveal variant="up" duration={3}>
-          <h2 className="font-pinyon text-center leading-[1.6]" style={{ fontSize: fz(40) }}>{c.title}</h2>
-        </Reveal>
+    <section className="px-[3.4%] pb-[3%] pt-[3%] text-white" style={{ background: RED }}>
+      <div className="flex items-center gap-[3%]">
+        <h2 className="shrink-0 font-pinyon leading-[1.5]" style={{ fontSize: fz(40) }}>{m.title}</h2>
+        <span className="h-[2px] flex-1 bg-white" />
       </div>
-      {parts.map((v, i) => (
-        <React.Fragment key={c.labels[i]}>
-          <p className="font-didot text-center tabular-nums leading-none" style={{ ...b(xs[i], 508, 91, 50), fontSize: fz(38) }}>
-            {String(v).padStart(2, "0")}
-          </p>
-          <p className="font-notoserif text-center leading-[1.6]" style={{ ...b(xs[i] + 4, 559, 81, 26), fontSize: fz(16) }}>
-            {c.labels[i]}
-          </p>
-          {i > 0 && (
-            <p className="font-lora text-center leading-none" style={{ ...b(xs[i] - 22, 510, 26, 43), fontSize: fz(26.7) }}>
-              :
-            </p>
-          )}
-        </React.Fragment>
-      ))}
-    </Frame>
-  );
-}
-
-/** Our Moments: 3 ảnh khung trắng chồng nhau + chữ */
-function Moments({ m }) {
-  const H = 595;
-  const b = boxIn(H);
-  const frame = "absolute overflow-hidden border-[5px] border-white shadow-[0_2px_10px_rgba(0,0,0,0.06)]";
-  return (
-    <Frame H={H} style={{ color: RED }}>
-      <div style={b(126, 0, 185, 237)}>
-        <Reveal variant="down" duration={3} className="h-full" wrapClassName="h-full">
-          <div className={`${frame} inset-0`} style={{ position: "relative", height: "100%" }}>
-            <img src={images.moments[0]} alt="" className="h-full w-full object-cover object-top" loading="lazy" />
-          </div>
-        </Reveal>
-      </div>
-      <p className="font-trirong italic text-center" style={{ ...b(297, 53, 118, 22), fontSize: fz(14), color: RED }}>{m.captions[1]}</p>
-      <div style={b(288, 86, 120, 98)}>
-        <Reveal variant="right" duration={3} className="h-full" wrapClassName="h-full">
-          <div className={frame} style={{ position: "relative", height: "100%" }}>
-            <img src={images.moments[1]} alt="" className="h-full w-full object-cover object-[center_62%]" loading="lazy" />
-          </div>
-        </Reveal>
-      </div>
-      <p className="font-taviraj italic text-center" style={{ ...b(20, 104, 118, 22), fontSize: fz(14), color: RED }}>{m.captions[0]}</p>
-      <div style={b(12, 136, 188, 221)}>
-        <Reveal variant="left" duration={3} className="h-full" wrapClassName="h-full">
-          <div className="relative h-full border-[5px] border-white bg-[#f8f3ed]/90">
-            <p className="absolute inset-x-0 top-[28%] text-center font-tinos uppercase leading-none" style={{ fontSize: fz(34), color: RED }}>
-              {m.title[0]}
-            </p>
-            <p className="absolute inset-x-0 top-[38%] text-center font-pinyon leading-[1.6]" style={{ fontSize: fz(42), color: RED }}>
-              {m.title[1]}
-            </p>
-          </div>
-        </Reveal>
-      </div>
-      <div style={b(177, 194, 231, 305)}>
-        <Reveal variant="up" duration={3} className="h-full" wrapClassName="h-full">
-          <div className={frame} style={{ position: "relative", height: "100%" }}>
-            <img src={images.moments[2]} alt="" className="h-full w-full object-cover object-top" loading="lazy" />
-          </div>
-        </Reveal>
-      </div>
-      <div style={b(0, 370, 173, 45)}>
-        <Reveal variant="left" duration={3}>
-          <p className="font-taviraj italic text-right leading-[1.6]" style={{ fontSize: fz(14), color: RED }}>{m.text}</p>
-        </Reveal>
-      </div>
-      <img
-        src={images.deco.calla}
-        alt=""
-        className="pointer-events-none object-contain"
-        style={{ ...b(-50, 430, 300, 140), transform: "rotate(17deg)" }}
-      />
-    </Frame>
-  );
-}
-
-/** Ảnh lớn + dải ảnh nhỏ (bấm để đổi, tự chuyển 4 giây) */
-function Gallery({ list }) {
-  const [active, setActive] = useState(0);
-  const stripRef = useRef(null);
-  useEffect(() => {
-    const t = setInterval(() => {
-      if (document.visibilityState !== "hidden") setActive((i) => (i + 1) % list.length);
-    }, 4000);
-    return () => clearInterval(t);
-  }, [list.length, active]);
-  useEffect(() => {
-    const strip = stripRef.current;
-    const el = strip?.children[active];
-    if (strip && el) strip.scrollTo({ left: el.offsetLeft - (strip.clientWidth - el.clientWidth) / 2, behavior: "smooth" });
-  }, [active]);
-
-  return (
-    <div className="border-[6px] border-white bg-white">
-      <div className="relative w-full overflow-hidden" style={{ aspectRatio: "408 / 620" }}>
+      <p className="font-lora leading-[1.6]" style={{ fontSize: fz(16.5) }}>{m.text}</p>
+      <div className="mt-[4%] grid grid-cols-2 gap-[7px]">
         {list.map((src, i) => (
-          <img
-            key={src}
-            src={src}
-            alt=""
-            loading="lazy"
-            className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-1000 ${i === active ? "opacity-100" : "opacity-0"}`}
-          />
+          <Reveal key={src} variant={i % 2 ? "right" : "left"} duration={2}>
+            <img src={src} alt={`Ảnh cưới ${i + 1}`} className="aspect-[190/294] w-full border-2 border-white object-cover object-[center_20%]" loading="lazy" />
+          </Reveal>
         ))}
       </div>
-      <div ref={stripRef} className="no-scrollbar mt-[6px] flex gap-[8px] overflow-x-auto">
-        {list.map((src, i) => (
-          <button
-            key={src}
-            type="button"
-            onClick={() => setActive(i)}
-            aria-label={`Ảnh ${i + 1}`}
-            className={`shrink-0 basis-[calc((100%-40px)/6)] transition-opacity ${i === active ? "opacity-100" : "opacity-55"}`}
-          >
-            <img src={src} alt="" className="aspect-[56/66] w-full object-cover object-top" loading="lazy" />
-          </button>
-        ))}
-      </div>
-    </div>
+    </section>
+  );
+}
+
+/** Thanh "Gửi lời chúc…" luôn nổi ở đáy màn hình → cuộn tới form */
+function WishBar({ label }) {
+  function go() {
+    document.getElementById("loi-chuc")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(() => document.getElementById("rsvp-name")?.focus({ preventScroll: true }), 900);
+  }
+  return (
+    <button
+      type="button"
+      onClick={go}
+      className="fixed bottom-5 left-4 z-[145] flex h-11 items-center gap-2 text-[#7f0606]"
+    >
+      <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#7f0606]/30 bg-white/95 shadow-md">
+        <MessageCircleHeart className="h-5 w-5" aria-hidden />
+      </span>
+      <span className="flex h-10 w-[190px] items-center gap-2 rounded-full border border-[#7f0606]/20 bg-white/90 px-4 font-quicksand text-sm shadow-md">
+        <Feather className="h-4 w-4" aria-hidden />
+        {label}
+      </span>
+    </button>
   );
 }
 
@@ -935,51 +695,40 @@ function RsvpForm({ c }) {
   }
 
   const inputCls =
-    "w-full rounded-full border border-[#22371a] bg-white/60 px-3 py-[11px] font-taviraj text-[15px] text-[#22371a] placeholder:text-[#22371a]/80 outline-none focus:ring-2 focus:ring-[#7f0606]/30";
+    "w-full rounded-full border border-[#7f0606]/30 bg-white px-5 py-[10px] font-lora text-base text-[#7f0606] placeholder:text-[#7f0606]/65 outline-none focus:ring-2 focus:ring-[#7f0606]/30";
 
   return (
-    <div className="text-center" style={{ color: RED }}>
+    <div id="loi-chuc" className="text-center">
       <Reveal variant="down" duration={3}>
-        <h2 className="font-guest leading-[1.6]" style={{ fontSize: fz(30) }}>{c.title}</h2>
+        <h2 className="font-pinyon leading-[1.6]" style={{ fontSize: fz(37) }}>{c.title}</h2>
       </Reveal>
-      <p className="font-taviraj leading-[1.6] px-[13%] mt-1" style={{ fontSize: fz(15) }}>{c.intro}</p>
+      <p className="px-[14%] font-lora leading-[1.6]" style={{ fontSize: fz(15.5) }}>{c.intro}</p>
       {sent ? (
-        <p className="font-lora text-lg py-6 px-[9%]">{c.thanks}</p>
+        <p className="px-[9%] py-8 font-lora text-lg" role="status">{c.thanks}</p>
       ) : (
-        <form onSubmit={handleSubmit} className="mx-auto mt-4 w-[85%] space-y-[13px]">
-          <input required value={form.name} onChange={update("name")} placeholder={c.placeholders.name} className={inputCls} />
-          <input value={form.message} onChange={update("message")} placeholder={c.placeholders.message} className={inputCls} />
+        <form onSubmit={handleSubmit} className="mx-auto mt-4 w-[84%] space-y-[13px]">
+          <input id="rsvp-name" required value={form.name} onChange={update("name")} placeholder={c.placeholders.name} aria-label={c.placeholders.name} className={inputCls} />
+          <input value={form.message} onChange={update("message")} placeholder={c.placeholders.message} aria-label={c.placeholders.message} maxLength={250} className={inputCls} />
           {c.askAttend && (
-            <select
-              required
-              value={form.attend}
-              onChange={update("attend")}
-              className={`${inputCls} appearance-none bg-[url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='10'%20height='6'%3E%3Cpath%20d='M0%200h10L5%206z'%20fill='%2322371a'/%3E%3C/svg%3E")] bg-[length:10px_6px] bg-[right_16px_center] bg-no-repeat`}
-            >
-              <option value="" disabled>
-                {c.placeholders.attend}
-              </option>
-              <option value="yes">{c.attendYes}</option>
-              <option value="no">{c.attendNo}</option>
-            </select>
+            <div className="rounded-[22px] border border-[#7f0606]/30 bg-white px-5 py-2 text-left font-lora text-[15px]" role="radiogroup" aria-label={c.placeholders.attend}>
+              <p className="py-1">{c.placeholders.attend}</p>
+              {[["yes", c.attendYes], ["no", c.attendNo]].map(([v, label]) => (
+                <label key={v} className="flex min-h-[36px] cursor-pointer items-center gap-3">
+                  <input type="radio" name="attend" value={v} required checked={form.attend === v} onChange={update("attend")} className="h-[18px] w-[18px] shrink-0 accent-[#7f0606]" />
+                  {label}
+                </label>
+              ))}
+            </div>
           )}
-          {c.askAttend && form.attend === "yes" && (
-            <input
-              type="number"
-              min={1}
-              max={20}
-              value={form.guestCount}
-              onChange={update("guestCount")}
-              placeholder={c.placeholders.guestCount}
-              className={inputCls}
-            />
+          {c.askAttend && form.attend !== "no" && (
+            <input type="number" min={1} max={20} value={form.guestCount} onChange={update("guestCount")} placeholder={c.placeholders.guestCount} aria-label={c.placeholders.guestCount} className={inputCls} />
           )}
           <div className="pt-2">
-            {error && <p className="text-sm mb-3">{error}</p>}
+            {error && <p className="mb-3 text-sm" role="alert">{error}</p>}
             <button
               type="submit"
               disabled={sending}
-              className="w-[70%] rounded-[20px] border border-[#7f0606] bg-[#7f0606] py-[9px] font-lora text-[15px] uppercase text-white shadow transition hover:brightness-110 disabled:opacity-70"
+              className="w-[70%] rounded-full bg-[#7f0606] py-[11px] font-lora text-[15px] uppercase tracking-[0.18em] text-white shadow-[inset_0_0_0_3px_#7f0606,inset_0_0_0_4px_rgba(255,255,255,0.45),0_4px_12px_rgba(127,6,6,0.25)] transition hover:brightness-110 disabled:opacity-70"
             >
               {sending ? c.sending : c.submit}
             </button>
@@ -1067,7 +816,7 @@ function GiftModal({ c, photo, onClose }) {
           >
             <X className="w-6 h-6" />
           </button>
-          <h2 className="font-guest text-[38px] leading-tight whitespace-nowrap text-[#7f0606] text-center mt-3">{c.title}</h2>
+          <h2 className="font-pinyon text-[32px] leading-tight whitespace-nowrap text-[#7f0606] text-center mt-3">{c.title}</h2>
           <div className="h-px bg-[#7f0606]/20 my-4" />
           <div className="grid grid-cols-[1fr_1.1fr] items-center gap-3">
             <img
@@ -1087,52 +836,21 @@ function GiftModal({ c, photo, onClose }) {
   );
 }
 
-/** Ảnh tròn trong vòng lá + nút Gửi mừng cưới */
-function CirclePhoto({ gift, onGift }) {
-  return (
-    <div className="relative mx-auto w-full" style={{ aspectRatio: gift ? "420 / 280" : "420 / 235" }}>
-      <div className="absolute animate-tada" style={{ left: "22.9%", top: 0, width: "48.6%", aspectRatio: "1" }}>
-        <img src={images.deco.wreath} alt="" className="absolute -left-[2%] -top-[3%] w-[106%] max-w-none" />
-        <div className="absolute left-[5%] top-[8%] w-[92%] aspect-square overflow-hidden rounded-full border-[5px] border-white shadow-[0_6px_18px_rgba(127,6,6,0.18)]">
-          <img src={images.circle} alt="" className="h-full w-full object-cover object-[center_22%]" loading="lazy" />
-        </div>
-      </div>
-      {gift && (
-        <button
-          type="button"
-          onClick={onGift}
-          /** Căn giữa bằng left (không dùng translate — transform của animate-pulse-3 sẽ đè mất) */
-          className="absolute inline-flex items-center justify-center gap-2 rounded-full bg-[#7f0606] font-lora uppercase text-white shadow-lg animate-pulse-3"
-          style={{ top: "84%", left: "28.55%", width: "42.9%", height: "13.2%", fontSize: fz(13) }}
-        >
-          <Gift className="h-[1.3em] w-[1.3em]" aria-hidden />
-          {gift}
-        </button>
-      )}
-    </div>
-  );
-}
-
-/** Thank You: ảnh lớn loang đỏ rượu ở dưới, chữ cảm ơn + ký tên */
+/** Thank You: ảnh lớn loang đỏ ở dưới, chữ cảm ơn + ký tên */
 function ThankYou({ t }) {
-  /** Cao hơn mẫu (472) để dòng ký tên không nằm dưới nút nhạc */
-  const H = 580;
+  const H = 590;
   const b = boxIn(H);
   return (
-    <Frame H={H} className="overflow-hidden text-white">
-      <img src={images.thankYou} alt="" className="absolute inset-0 h-full w-full object-cover object-[center_18%]" loading="lazy" />
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent from-40% via-[#7f0606]/70 via-[62%] to-[#7f0606]" />
-      <div style={b(0, 300, 420, 64)}>
+    <Frame H={H} className="overflow-hidden text-center text-white">
+      <img src={images.thankYou} alt="" className="absolute inset-0 h-full w-full object-cover object-[center_12%]" loading="lazy" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent from-40% via-[#7f0606]/75 via-[62%] to-[#7f0606] to-[86%]" />
+      <div style={b(0, 312, 420, 77)}>
         <Reveal variant="down" duration={3}>
-          <h2 className="font-guest text-center leading-[1.6]" style={{ fontSize: fz(42) }}>{t.title}</h2>
+          <h2 className="font-pinyon leading-[1.5] [text-shadow:0_2px_6px_rgba(0,0,0,0.4)]" style={{ fontSize: fz(48) }}>{t.title}</h2>
         </Reveal>
       </div>
-      <p className="font-cormorant whitespace-pre-line text-center leading-[1.6]" style={{ ...b(48, 366, 324, 90), fontSize: fz(15) }}>
-        {t.text}
-      </p>
-      <p className="font-pinyon text-center leading-[1.6]" style={{ ...b(0, 484, 420, 44), fontSize: fz(t.sign.length > 24 ? 19 : 26) }}>
-        {t.sign}
-      </p>
+      <p className="font-lora leading-[1.6] [text-wrap:balance]" style={{ ...b(34, 392, 352, 72), fontSize: fz(14.5) }}>{t.text}</p>
+      <p className="font-pinyon leading-[1.5]" style={{ ...b(0, 492, 420, 44), fontSize: fz(26) }}>{t.sign}</p>
     </Frame>
   );
 }
@@ -1142,95 +860,96 @@ function WeddingPage() {
   const guest = useGuestName(c.invitation.defaultGuest);
   const [giftOpen, setGiftOpen] = useState(false);
   const closeGift = useCallback(() => setGiftOpen(false), []);
-  const names = c.hero.names;
-  const initials = names.map((n) => n.split(" ").pop()[0]);
   const [nameA, nameB] = c.families.fullNames;
 
   return (
-    <div className="min-h-screen bg-[#e7e5e2] font-lora">
+    <div className="min-h-screen bg-[#efe9e7] font-lora">
       <BackgroundMusic src={c.music.src} volume={c.music.volume} />
       <FallingEffects />
+      {c.rsvp.show && <WishBar label={c.rsvp.barLabel} />}
 
-      <main className="paper relative mx-auto max-w-[420px] overflow-hidden shadow-2xl [container-type:inline-size]" style={{ color: RED }}>
-        <Cover c={c.hero} names={names} />
-        <div className="pt-[2.6%]">
-          <Monogram initials={initials} quote={c.hero.quote} />
-        </div>
+      <main className="relative mx-auto max-w-[420px] overflow-hidden bg-white shadow-2xl [container-type:inline-size]" style={{ color: RED }}>
+        <Cover c={c.hero} />
+
+        <section className="pt-[8%] text-center">
+          <Reveal variant="down" duration={3}>
+            <p className="whitespace-pre-line font-dancing leading-[1.6]" style={{ fontSize: fz(20) }}>{c.hero.verse}</p>
+          </Reveal>
+          <div className="mx-auto mb-[4%] mt-[3.5%] w-px bg-[#7f0606]" style={{ height: fz(46) }} />
+        </section>
         <DateStrip parts={c.invitation.dateParts} />
 
         {c.calendar.dateIso && (
-          <section className="pt-[3.5%]">
+          <section className="pt-[10%]">
             <MonthCalendar dateIso={c.calendar.dateIso} />
-            <Reveal variant="fade" duration={4}>
-              <img src={images.deco.calla} alt="" className="mx-auto mt-[4%] w-[50.5%]" />
-            </Reveal>
           </section>
         )}
+        <Reveal variant="fade" duration={3}>
+          {/* Ảnh hoa dọc 268×798 nằm ngang như mẫu */}
+          <Frame H={130}>
+            <img src={images.deco.calla} alt="" className="max-w-none" style={{ position: "absolute", left: "39%", top: "50%", width: "22%", transform: "translateY(-50%) rotate(90deg)" }} />
+          </Frame>
+        </Reveal>
 
-        {/* Nhà trai / Nhà gái */}
-        <section className="grid grid-cols-2 gap-x-[12.8%] px-[1%] pt-[14%]">
+        {/* Lời mời + tên khách + tên hai người */}
+        <section className="pt-[4%] text-center uppercase">
+          <p className="font-notoserif leading-[1.6] tracking-wide" style={{ fontSize: fz(17) }}>{c.invitation.kicker}</p>
+          <p className="mx-auto w-fit border-b border-[#7f0606]/25 px-[4%] font-guest normal-case leading-[1.5]" style={{ fontSize: fz(guest.length > 18 ? 26 : 34) }}>{guest}</p>
+          <p className="mt-[2%] whitespace-pre-line font-notoserif leading-[1.65] tracking-wide" style={{ fontSize: fz(16) }}>{c.invitation.title}</p>
+          <div className="relative pt-[6%]">
+            <span className="pointer-events-none absolute inset-0 flex items-center justify-center pt-[4%] font-pinyon normal-case opacity-10" style={{ fontSize: fz(110) }} aria-hidden>&amp;</span>
+            <Reveal variant="zoom" duration={2}>
+              <p className="font-cormorant font-semibold leading-[1.3]" style={{ fontSize: fz(44) }}>{nameA}</p>
+              <p className="font-cormorant font-semibold leading-[1.3]" style={{ fontSize: fz(44) }}>{nameB}</p>
+            </Reveal>
+          </div>
+        </section>
+
+        <section className="grid grid-cols-2 gap-x-[3%] px-[1%] pt-[8%]">
           {c.families.sides.map((side, i) => (
             <Reveal key={side.label} variant={i ? "right" : "left"} duration={3}>
               <FamilySide side={side} />
             </Reveal>
           ))}
         </section>
+        <Reveal variant="fade" duration={3}>
+          <img src={images.deco.bouquet} alt="" className="mx-auto my-[5%] w-[42%]" />
+        </Reveal>
 
-        {/* Lời mời + tên khách + tên hai người */}
-        <section className="pt-[7%] text-center font-lora uppercase">
-          <p className="leading-[1.6]" style={{ fontSize: fz(17) }}>{c.invitation.kicker}</p>
-          <div className="mx-auto w-[48.3%] border-b border-dotted border-[#7f0606]/80">
-            <p className="font-guest normal-case leading-[1.5] whitespace-nowrap" style={{ fontSize: fz(guest.length > 18 ? 26 : 34) }}>
-              {guest}
-            </p>
-          </div>
-          <p className="whitespace-pre-line leading-[1.6] mt-[2%]" style={{ fontSize: fz(17) }}>{c.invitation.title}</p>
-          <div className="mx-auto mt-[2%] w-px bg-[#7f0606]" style={{ height: fz(54) }} />
-          <div className="relative py-[2%]">
-            <span className="pointer-events-none absolute inset-0 flex items-center justify-center font-guest normal-case opacity-10" style={{ fontSize: fz(100) }} aria-hidden>
-              &amp;
-            </span>
-            <Reveal variant="zoom" duration={3}>
-              <p className="font-didot leading-[1.6]" style={{ fontSize: fz(40) }}>{nameA}</p>
-              <p className="font-didot leading-[1.6]" style={{ fontSize: fz(40) }}>{nameB}</p>
-            </Reveal>
-          </div>
-          <div className="mx-auto w-px bg-[#7f0606]" style={{ height: fz(54) }} />
-        </section>
-
-        {/* Sự kiện */}
-        <section className="pt-[3%] pb-[8%]">
-          {c.events.items.map((item, i) => (
-            <React.Fragment key={item.id}>
-              {i > 0 && <div className="mx-auto my-[6%] h-px w-[41%] bg-[#7f0606]/60" />}
-              <EventBlock item={item} mapLabel={c.events.mapLabel} />
-            </React.Fragment>
+        <section className="space-y-[10px] pb-[5%]">
+          {c.events.items.map((item) => (
+            <EventCard key={item.id} item={item} mapLabel={c.events.mapLabel} />
           ))}
         </section>
 
         <QuoteImage text={c.quoteImage} />
-
-        <section className="pt-[6%]">
-          <Timeline t={c.timeline} />
+        <section className="pt-[3%]">
+          <Portraits people={c.couple.map((p) => ({ ...p, photo: images[p.photo] }))} />
         </section>
+        <p className="whitespace-pre-line px-[6%] pb-[7%] pt-[3%] text-center [text-wrap:balance] font-dancing leading-[1.6]" style={{ fontSize: fz(18.5) }}>{c.love}</p>
 
-        {c.countdown && <Countdown c={c.countdown} />}
-
-        <section className="pt-[8%] pb-[2%]">
-          <Moments m={c.moments} />
-        </section>
-
-        <Gallery list={images.album} />
+        <Memories m={c.memories} list={images.album} />
 
         {c.rsvp.show && (
-          <section className="pt-[9%]">
+          <section className="pt-[4%]">
             <RsvpForm c={c.rsvp} />
           </section>
         )}
-
-        <section className="pt-[7%] pb-[3%]">
-          <CirclePhoto gift={c.gift.accounts.length > 0 ? c.gift.button : null} onGift={() => setGiftOpen(true)} />
-        </section>
+        {c.gift.accounts.length > 0 ? (
+          <div className="py-[9%] text-center">
+            <button
+              type="button"
+              onClick={() => setGiftOpen(true)}
+              className="inline-flex min-h-[46px] w-[69%] items-center justify-center gap-3 rounded-full border border-[#7f0606] bg-white font-lora uppercase animate-pulse-3"
+              style={{ fontSize: fz(16) }}
+            >
+              <Gift className="h-[1.4em] w-[1.4em]" aria-hidden />
+              {c.gift.button}
+            </button>
+          </div>
+        ) : (
+          <div className="h-10" />
+        )}
 
         <ThankYou t={c.thanks} />
       </main>

@@ -46,6 +46,7 @@ jobs:
         run: |
           set -euo pipefail
           die() { echo "::error::$*"; exit 1; }
+          VERCEL_TOKEN=$(printf %s "$VERCEL_TOKEN" | tr -d '[:space:]')  # bỏ xuống dòng dính khi dán token
           api() { curl -sS -m 30 -H "Authorization: Bearer $VERCEL_TOKEN" "$@"; }
 
           [ -n "$VERCEL_TOKEN" ] || die "Chưa có secret VERCEL_TOKEN (Settings → Secrets and variables → Actions)."
@@ -91,6 +92,8 @@ jobs:
           P: ${{ steps.check.outputs.project }}
         run: |
           set -euo pipefail
+          VERCEL_TOKEN=$(printf %s "$VERCEL_TOKEN" | tr -d '[:space:]')  # bỏ xuống dòng dính khi dán token
+          echo "::add-mask::$VERCEL_TOKEN"
           v() { npx -y vercel@65.0.0 "$@" --token "$VERCEL_TOKEN" --scope "$SCOPE"; }
           rm -rf .vercel
           v link --yes --project "$P"

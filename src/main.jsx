@@ -437,7 +437,7 @@ function Cover({ c }) {
   const b = boxIn(576);
   return (
     <Frame H={576} className="overflow-hidden text-center text-white">
-      <img src={images.hero} alt={c.names.join(" & ")} className="absolute inset-0 h-full w-full object-cover object-top" />
+      <img src={images.hero} alt={c.names.join(" & ")} fetchpriority="high" className="absolute inset-0 h-full w-full object-cover object-top" />
       <div style={{ ...b(0, 376, 420, 148), background: "rgba(120,4,6,0.38)" }} />
       <div style={b(0, 376, 420, 72)}>
         <Reveal variant="down" duration={3}>
@@ -463,7 +463,7 @@ function DateStrip({ parts }) {
   return (
     <Frame H={196}>
       {images.dateStrip.map((src, i) => (
-        <div key={i} className="overflow-hidden border-[3px] border-[#dcc4c3]" style={b(xs[i], 0, 131, 196)}>
+        <div key={i} className="overflow-hidden border-[3px] border-[#dcc4c3] bg-[#8d7b79]" style={b(xs[i], 0, 131, 196)}>
           <img src={src} alt="" className="h-full w-full object-cover object-top" loading="lazy" />
           <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-black/40" />
           <p className="absolute inset-x-0 top-[61%] text-center font-tinos leading-[1.6] text-white" style={{ fontSize: fz(i === 2 ? 44 : 48) }}>
@@ -577,7 +577,7 @@ function QuoteImage({ text }) {
 function Portraits({ people }) {
   const H = 462;
   const b = boxIn(H);
-  const photo = "h-full w-full object-cover object-top shadow-md";
+  const photo = "bg-[#efe9e7] h-full w-full object-cover object-top shadow-md";
   const d = images.deco;
   return (
     <Frame H={H} className="overflow-hidden text-center">
@@ -619,7 +619,7 @@ function Memories({ m, list }) {
       <div className="mt-[4%] grid grid-cols-2 gap-[7px]">
         {list.map((src, i) => (
           <Reveal key={src} variant={i % 2 ? "right" : "left"} duration={2}>
-            <img src={src} alt={`Ảnh cưới ${i + 1}`} className="aspect-[190/294] w-full border-2 border-white object-cover object-[center_20%]" loading="lazy" />
+            <img src={src} alt={`Ảnh cưới ${i + 1}`} className="aspect-[190/294] w-full border-2 border-white bg-white/15 object-cover object-[center_20%]" loading="lazy" />
           </Reveal>
         ))}
       </div>
@@ -958,6 +958,25 @@ function WeddingPage() {
     </div>
   );
 }
+
+/** Mạng yếu: ảnh tải hỏng thì tự tải lại tối đa 5 lần (1s, 2s, 4s…) thay vì để trống */
+window.addEventListener(
+  "error",
+  (e) => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement)) return;
+    const n = Number(img.dataset.retry || 0) + 1;
+    if (n > 5) return;
+    img.dataset.retry = n;
+    const url = new URL(img.src);
+    url.searchParams.set("tai-lai", n);
+    setTimeout(() => {
+      img.loading = "eager";
+      img.src = url.href;
+    }, 500 * 2 ** n);
+  },
+  true,
+);
 
 /* StrictMode tắt: trong dev mount 2 lần có thể hủy thẻ audio → nhạc tắt giữa chừng. */
 createRoot(document.getElementById("root")).render(isGuestLinksPage() ? <GuestLinksPage /> : <WeddingPage />);

@@ -150,8 +150,8 @@ export const content = {
 
   /** Nhạc nền — file đặt trong public/ (vd: public/music/music.mp3 → /music/music.mp3) */
   music: {
-    src: '/music/beautiful-in-white.mp3',
+    src: '/music/nhac-cuoi.mp3',
     /** 0–1 */
-    volume: 0.45,
+    volume: 0.6,
   },
 };
